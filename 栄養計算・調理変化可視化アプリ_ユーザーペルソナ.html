@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>調理でどう変わる？栄養ナビ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy Earth Strata & Surfaces */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (Japanese-first + Canopy Latin) */
+      --font-headline: 'Noto Serif JP', 'Literata', serif;
+      --font-body: 'Noto Sans JP', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Canopy Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2d6a42;
+      --warning: #a66316;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* App-specific Semantic & Plate Illustration Tokens */
+      --status-up-bg: #d8efe0;
+      --status-up-ink: #1f4d30;
+      --status-same-bg: #e5e8e2;
+      --status-same-ink: #3e4740;
+      --status-down-bg: #f6dfd3;
+      --status-down-ink: #8a3619;
+
+      --plate-ceramic: #fcfaf5;
+      --plate-ceramic-rim: #e4ddd0;
+      --plate-kobachi: #e5ece6;
+      --plate-kobachi-rim: #bfd0c3;
+      --plate-lacquer: #3e2820;
+      --plate-lacquer-inner: #5a382b;
+      --plate-pickle: #edf0ea;
+      --plate-pickle-rim: #c4ccc0;
+      --plate-tray: #dfd2be;
+      --plate-tray-edge: #c4b196;
+      --plate-shadow: rgb(42 48 43 / 0.14);
+
+      /* Cooking Effect Tokens */
+      --oil-glaze: #f6c453;
+      --oil-highlight: #fff9e6;
+      --sear-crust: #7a3b14;
+      --sear-amber: #b86522;
+      --broth-dashi: #e8cf96;
+      --broth-miso: #c48441;
+      --steam-tint: #ffffff;
+      --dew-tint: #eff9fc;
+
+      /* Food Illustration Tokens */
+      --food-pork-meat: #df7d74;
+      --food-pork-fat: #f7ebe4;
+      --food-pork-cooked: #c87a5b;
+      --food-beef-meat: #b3423c;
+      --food-beef-cooked: #7c382c;
+      --food-chicken: #f2d1c4;
+      --food-chicken-cooked: #e8d2b8;
+      --food-salmon: #ee8258;
+      --food-salmon-stripe: #fbd4c1;
+      --food-salmon-skin: #5c656c;
+      --food-clam-shell: #8b857c;
+      --food-clam-meat: #ebc79b;
+      --food-egg-white: #fcfaf4;
+      --food-egg-yolk: #f2ae2e;
+      --food-egg-shell: #edd9c2;
+      --food-tofu: #f7f3e8;
+      --food-tofu-edge: #ddd4c0;
+      --food-spinach: #317042;
+      --food-spinach-stem: #659c6a;
+      --food-broccoli: #397a49;
+      --food-broccoli-stem: #82b578;
+      --food-carrot: #e8722c;
+      --food-carrot-core: #f49b56;
+      --food-onion: #efe8d8;
+      --food-onion-ring: #d6c8ad;
+      --food-cabbage: #97c77a;
+      --food-cabbage-vein: #dcebd0;
+      --food-turnip: #f4f2eb;
+      --food-turnip-leaf: #4a8a52;
+      --food-mushroom: #d9c8b4;
+      --food-mushroom-gill: #8c7560;
+      --food-cucumber: #488c4b;
+      --food-cucumber-core: #c4e2aa;
+      --food-daikon: #f4f2ec;
+      --food-daikon-edge: #dfdacf;
+      --food-wakame: #275740;
+      --food-rice: #fbf9f4;
+      --food-rice-shadow: #e3ded4;
+      --food-miso: #a66229;
+
+      /* Avatar category backgrounds */
+      --cat-protein-bg: #f6e1dc;
+      --cat-green-bg: #d9ecdc;
+      --cat-pale-bg: #ede7d8;
+      --cat-sea-bg: #dce8eb;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Page container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .app-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      border-bottom: var(--border-soft);
+      padding-bottom: var(--space-md);
+    }
+    .header-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .app-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .app-lede {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Detail Mode Toggle Switch */
+    .mode-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .mode-toggle-btn:hover {
+      background: var(--surface-container);
+      box-shadow: var(--shadow-soft);
+    }
+    .mode-toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+    .toggle-track {
+      width: 36px;
+      height: 20px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      position: relative;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+      flex-shrink: 0;
+    }
+    .mode-toggle-btn[aria-pressed="true"] .toggle-track {
+      background: var(--primary-container);
+    }
+    .toggle-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--on-surface);
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform var(--dur-short) var(--ease-in-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .mode-toggle-btn[aria-pressed="true"] .toggle-thumb {
+      transform: translateX(16px);
+      background: var(--primary);
+    }
+
+    /* Preset Strip (Canopy Almanac Rhythm Bar) */
+    .preset-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .preset-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .preset-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .preset-btn.is-active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    /* Reset button */
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-secondary[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Main Workspace Split: Left = Plate Frame & Messenger Picker, Right = Visual Plate & Dashboard */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Canopy Loam Cards */
+    .loam-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .loam-card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+    .loam-card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: inherit;
+    }
+    .section-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .is-leaf-highlight .section-sub {
+      color: var(--on-primary-container);
+      opacity: 0.9;
+    }
+
+    /* Left Column Stack */
+    .left-col, .right-col {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* 1. Plate Frame Selector (主菜 / 副菜 / 汁物 / 漬物 / 主食) */
+    .frame-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-sm);
+    }
+    .frame-tab {
+      min-height: 68px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .frame-tab:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .frame-tab.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .frame-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .frame-tab-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .frame-tab-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .frame-tab.is-selected .frame-tab-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .frame-tab-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .frame-tab.is-selected .frame-tab-meta {
+      color: var(--primary-container);
+    }
+
+    /* Current Plate Items List */
+    .plate-items-wrap {
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .empty-plate-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .plate-item-row {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      border: var(--border-soft);
+    }
+    .plate-item-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .plate-item-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .portion-visual-chip {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .plate-item-controls {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-xs);
+      border-top: var(--border-soft);
+    }
+    .gram-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .gram-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 24px;
+      cursor: pointer;
+    }
+    .gram-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .step-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:hover { background: var(--surface-container-high); }
+    .gram-input {
+      width: 68px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+    .remove-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .remove-btn:hover {
+      background: var(--status-down-bg);
+      color: var(--error);
+    }
+
+    /* Messenger-style Ingredient Picker */
+    .picker-toolbar {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .cat-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Chat-app Contact List style */
+    .messenger-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .messenger-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: 0;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .messenger-row:hover {
+      background: var(--primary-container);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+    .messenger-row.is-in-plate {
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    /* Avatar icon (Chat/Messenger style) */
+    .food-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    .food-avatar.is-small {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+    }
+    .food-avatar[data-cat="protein"] { background: var(--cat-protein-bg); }
+    .food-avatar[data-cat="green"]   { background: var(--cat-green-bg); }
+    .food-avatar[data-cat="pale"]    { background: var(--cat-pale-bg); }
+    .food-avatar[data-cat="sea"]     { background: var(--cat-sea-bg); }
+    .avatar-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid var(--background);
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+    }
+    .avatar-dot[data-badge="b1"] { background: var(--tertiary); }
+    .avatar-dot[data-badge="fe"] { background: var(--data-3); }
+    .avatar-dot[data-badge="vit"] { background: var(--primary); }
+    .avatar-dot[data-badge="min"] { background: var(--data-4); }
+
+    .msg-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .msg-title-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .msg-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .msg-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .msg-sub {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+    .msg-action-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .messenger-row:hover .msg-action-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* RIGHT COLUMN: Visual Plate Studio */
+    .tray-overview {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background: var(--plate-tray);
+      border-bottom: 3px solid var(--plate-tray-edge);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tray-slot-btn {
+      min-height: 62px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 0;
+      background: rgb(250 246 239 / 0.65);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .tray-slot-btn:hover { background: var(--background); }
+    .tray-slot-btn.is-active {
+      background: var(--background);
+      box-shadow: 0 0 0 2px var(--primary), var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+    .tray-slot-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .tray-slot-grams {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cooking Method Selector */
+    .method-bar {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .method-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: var(--space-xs);
+    }
+    .method-btn {
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-soft);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .method-btn:hover { background: var(--surface-container-high); }
+    .method-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .method-btn.is-active[data-method="stirfry"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Plate Stage */
+    .plate-stage {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      border: var(--border-soft);
+    }
+    .plate-stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .plate-stage-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .cooking-gloss-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .plate-svg-wrap {
+      width: 100%;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .plate-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .texture-caption {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .texture-caption-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-up   { background: var(--status-up-bg); color: var(--status-up-ink); }
+    .pill-same { background: var(--status-same-bg); color: var(--status-same-ink); }
+    .pill-down { background: var(--status-down-bg); color: var(--status-down-ink); }
+
+    /* 5大栄養素 ボーダーライン チャート */
+    .borderline-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .legend-line {
+      width: 14px;
+      height: 0;
+      border-top: 2px dashed var(--on-surface);
+      display: inline-block;
+    }
+
+    .five-bars-wrap {
+      position: relative;
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+    .nutrient-bar-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nb-label {
+      display: flex;
+      flex-direction: column;
+    }
+    .nb-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .nb-sub {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .nb-track {
+      height: 28px;
+      background: var(--background);
+      border-radius: var(--rounded);
+      position: relative;
+      overflow: hidden;
+      border: var(--border-soft);
+    }
+    /* 100% Target Borderline at 66.7% of track (scale 0% -> 150%) */
+    .nb-borderline {
+      position: absolute;
+      left: 66.666%;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 2px dashed var(--on-surface);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .nb-ghost-bar {
+      position: absolute;
+      left: 0;
+      top: 3px;
+      bottom: 3px;
+      background: var(--data-context);
+      opacity: 0.45;
+      border-radius: 4px;
+      transition: width var(--dur-short) var(--ease-out);
+      z-index: 1;
+    }
+    .nb-actual-bar {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      border-radius: 4px;
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      z-index: 2;
+    }
+    .nb-actual-bar[data-level="good"] { background: var(--data-1); }
+    .nb-actual-bar[data-level="mid"]  { background: var(--data-2); }
+    .nb-actual-bar[data-level="low"]  { background: var(--data-3); }
+
+    .nb-values {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .nb-pct {
+      font-weight: 700;
+      display: block;
+    }
+    .nb-raw-vs-cooked {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    .borderline-summary-row {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-figure {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Key Nutrients Grid (Simple vs Detail) */
+    .nutrients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .nutrient-tile {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 4px;
+      border: var(--border-soft);
+    }
+    .nt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .nt-name {
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+    .nt-val {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .nt-diff {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Detailed Table (Only visible in Detail Mode) */
+    .detail-only { display: none; }
+    body.is-detail-mode .detail-only { display: block; }
+    .detail-grid-only { display: none; }
+    body.is-detail-mode .detail-grid-only { display: grid; }
+
+    .detail-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .detail-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--border-soft);
+      color: var(--on-surface-variant);
+    }
+    .detail-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--border-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .detail-table td.num {
+      font-family: var(--font-label);
+      text-align: right;
+    }
+
+    /* Synergy Card */
+    .synergy-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+    }
+
+    /* Source Footer */
+    .sources-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .app-header {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        justify-content: flex-start;
+      }
+      .nutrient-bar-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .nb-values {
+        text-align: left;
+        display: flex;
+        gap: var(--space-sm);
+        align-items: baseline;
+      }
+      .plate-item-controls {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .gram-stepper {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+      }
+      .tray-overview {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="app-header">
+      <div>
+        <p class="header-kicker">
+          <i data-lucide="sprout" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+          <span>日本食品標準成分表（八訂）・調理残存率データ準拠</span>
+        </p>
+        <h1 class="app-title">調理でどう変わる？栄養ナビ</h1>
+        <p class="app-lede">お皿（主菜・副菜・汁物・漬物・主食）ごとに食材を選んで調理法を切り替えると、栄養の増減・油の照りや焼き色の変化・一食の目標ボーダーラインがひと目でわかります。</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="detail-mode-btn" class="mode-toggle-btn" aria-pressed="false" onclick="toggleDetailMode()">
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          <span id="detail-mode-label">詳細モード：OFF</span>
+        </button>
+        <button type="button" id="reset-btn" class="btn-secondary" data-armed="false" onclick="handleReset(this)">
+          <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+          <span>リセット</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 定食プリセットバー -->
+    <section class="preset-strip" aria-label="おすすめの献立例">
+      <span class="preset-label">
+        <i data-lucide="utensils" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+        <span>献立セットを試す</span>
+      </span>
+      <div class="preset-buttons" id="preset-buttons">
+        <button type="button" class="preset-btn is-active" data-preset="yakimushi" onclick="applyPreset('yakimushi')">豚ロース焼き蒸し定食</button>
+        <button type="button" class="preset-btn" data-preset="stamina" onclick="applyPreset('stamina')">豚と野菜の油炒め定食</button>
+        <button type="button" class="preset-btn" data-preset="iron_boost" onclick="applyPreset('iron_boost')">あさりと鮭の鉄分＆ビタミン定食</button>
+        <button type="button" class="preset-btn" data-preset="empty" onclick="applyPreset('empty')">空のお皿から作る</button>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- LEFT COLUMN: 料理枠組み・分量調整・チャット風食材リスト -->
+      <section class="left-col" aria-label="料理の枠組みと食材選択">
+        <div class="loam-card is-interactive">
+          <h2 class="section-heading">1. お皿の枠組みを選んで材料を調整</h2>
+          <p class="section-sub">主菜・副菜・汁物・漬物・主食を切り替えて、それぞれの材料と量（g）を決められます。</p>
+
+          <div class="frame-tabs" id="frame-tabs" role="tablist" aria-label="料理の枠組み"></div>
+
+          <div class="plate-items-wrap" id="active-plate-items"></div>
+        </div>
+
+        <div class="loam-card">
+          <h2 class="section-heading">2. 食材アイコンから追加する</h2>
+          <p class="section-sub">選択中のお皿「<strong id="target-frame-label">主菜</strong>」に追加されます。右下の丸は得意な栄養のサインです。</p>
+
+          <div class="picker-toolbar">
+            <div class="field-group">
+              <label class="field-label" for="ingredient-search">食材名・特徴でさがす</label>
+              <input id="ingredient-search" class="search-input" type="search" placeholder="例：豚ロース、ブロッコリー、鉄…" oninput="onSearchInput(this.value)">
+            </div>
+            <div class="cat-pills" id="category-pills" role="group" aria-label="食材カテゴリ絞り込み">
+              <button type="button" class="cat-pill is-active" data-cat="all" onclick="setCategoryFilter('all')">すべて</button>
+              <button type="button" class="cat-pill" data-cat="protein" onclick="setCategoryFilter('protein')">肉・魚・卵・豆腐</button>
+              <button type="button" class="cat-pill" data-cat="green" onclick="setCategoryFilter('green')">緑黄色野菜</button>
+              <button type="button" class="cat-pill" data-cat="pale" onclick="setCategoryFilter('pale')">淡色野菜・きのこ</button>
+              <button type="button" class="cat-pill" data-cat="sea" onclick="setCategoryFilter('sea')">海藻・ごはん・味噌</button>
+            </div>
+          </div>
+
+          <div class="messenger-list" id="ingredient-picker-list"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: ビジュアルプレート・調理操作・5大栄養素ボーダーライン -->
+      <section class="right-col" aria-label="ビジュアルプレートと栄養分析ダッシュボード">
+        <!-- ビジュアルプレート＆調理パネル -->
+        <div class="loam-card is-interactive">
+          <h2 class="section-heading">ビジュアルプレート＆調理法</h2>
+          <p class="section-sub">定食トレイのお皿をクリックして切り替え、加熱方法によるツヤ・焼き色・盛り付け量の変化を確かめられます。</p>
+
+          <!-- 定食トレイ全体プレビュー -->
+          <div class="tray-overview" id="tray-overview" aria-label="定食トレイ全体の切り替え"></div>
+
+          <!-- 調理法ボタン -->
+          <div class="method-bar">
+            <span class="field-label" id="method-bar-label">「主菜」の調理法を選ぶ</span>
+            <div class="method-buttons" id="method-buttons"></div>
+          </div>
+
+          <!-- メインビジュアルプレートSVG -->
+          <div class="plate-stage">
+            <div class="plate-stage-top">
+              <span class="plate-stage-title" id="plate-stage-title">主菜プレート</span>
+              <span class="cooking-gloss-badge" id="cooking-gloss-badge">焼き蒸し・ふっくら</span>
+            </div>
+            <div class="plate-svg-wrap" id="plate-svg-wrap"></div>
+            <div class="texture-caption" id="texture-caption"></div>
+          </div>
+        </div>
+
+        <!-- 5大栄養素 目標ボーダーライン -->
+        <div class="loam-card is-interactive">
+          <div class="borderline-card-head">
+            <div>
+              <h2 class="section-heading">一食の5大栄養素ボーダーライン</h2>
+              <p class="section-sub" style="margin-bottom: 0;">破線が1食あたりの目標基準（100%）。調理前の「生」と「調理後」を比べられます。</p>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-context); opacity: 0.55;"></span>生（調理前）</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>調理後（目標付近〜達成）</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span>調理後（もう少し）</span>
+            <span class="legend-item"><span class="legend-line"></span>一食の目標ライン (100%)</span>
+          </div>
+
+          <div class="five-bars-wrap" id="five-bars-wrap"></div>
+
+          <div class="borderline-summary-row">
+            <div>
+              <span class="field-label">一食トータルエネルギー（調理後）</span>
+              <div class="kpi-figure" id="total-kcal-display">0 kcal</div>
+            </div>
+            <div id="meal-verdict-pill" class="texture-caption-pill pill-same">材料を追加してください</div>
+          </div>
+        </div>
+
+        <!-- Canopy Pale-Leaf Highlight: 食べ合わせ・調理ポイント -->
+        <div class="loam-card is-leaf-highlight" id="synergy-card">
+          <h2 class="section-heading">今日の食べ合わせ＆調理のコツ</h2>
+          <p class="section-sub">組み合わせた食材同士の吸収アップ効果や、栄養を残す工夫を自動でチェックします。</p>
+          <ul class="synergy-list" id="synergy-list"></ul>
+        </div>
+
+        <!-- 注目栄養素カード（シンプル／詳細で情報量が切り替わる） -->
+        <div class="loam-card">
+          <h2 class="section-heading">調理前後の栄養素ピックアップ</h2>
+          <p class="section-sub" id="nutrient-sub-text">成長期に大切な栄養素が、調理によってどう変化したかを3色で示しています。</p>
+
+          <div class="nutrients-grid" id="key-nutrients-grid"></div>
+
+          <!-- 詳細モード時のみ表示される全栄養素・調理残存率テーブル -->
+          <div class="detail-only" id="detail-section">
+            <div class="detail-table-wrap">
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th>栄養素</th>
+                    <th style="text-align:right;">生（調理前）</th>
+                    <th style="text-align:right;">調理後</th>
+                    <th style="text-align:right;">残存率（補正）</th>
+                    <th style="text-align:right;">1食目標比</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-table-body"></tbody>
+              </table>
+            </div>
+            <p class="section-sub" style="margin-top: var(--space-sm); margin-bottom: 0;">
+              ※残存率は水分変化を補正したTrue Retention法に基づく目安値です。「油で炒める」選択時は調理油による脂質量（3.5g/100g目安）と脂溶性ビタミンの吸収向上を反映しています。
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="sources-footer">
+      <strong>出典・参考データ（信頼性の高い厳選食材・調理データ）</strong>
+      <span>栄養成分値：文部科学省「日本食品標準成分表2020年版（八訂）」／ 調理損失・水溶性ビタミン残存率：調理形態別残存率調査（True Retention法）および野菜の調理後栄養変化データ</span>
+      <span>調理理論・食べ合わせ解説：江六前一郎「豚肉の質をダイレクトに味わう料理『焼き蒸し』」（note）、米国食肉輸出連合会「肉の栄養学（鉄・ビタミンB群）」、エバラ食品「お肉の参考書」</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       1. 厳選食材データベース（日本食品標準成分表2020年版 八訂 100gあたり）
+       ===================================================================== */
+    const INGREDIENTS = [
+      {
+        id: `pork_loin`,
+        name: `豚ロース（脂身つき）`,
+        cat: `protein`,
+        badge: `b1`,
+        tag: `ビタミンB1豊富・焼き蒸し◎`,
+        sub: `疲労回復のB1と旨味のある脂`,
+        defaultG: 120,
+        visualStep: 95,
+        unitLabel: `枚`,
+        kcal: 263, protein: 19.3, fat: 19.2, carb: 0.2,
+        vitB1: 0.69, vitB2: 0.21, vitB6: 0.34, vitB12: 0.5, niacin: 5.4, folate: 3, vitC: 1, vitA: 3,
+        iron: 0.4, heme: true, calcium: 4, potassium: 310, magnesium: 22, zinc: 1.6, salt: 0.1
+      },
+      {
+        id: `pork_lean`,
+        name: `豚ヒレ・もも（赤身）`,
+        cat: `protein`,
+        badge: `b1`,
+        tag: `高たんぱく・低脂質`,
+        sub: `B1は豚ロースの約2倍`,
+        defaultG: 100,
+        visualStep: 85,
+        unitLabel: `カット`,
+        kcal: 130, protein: 22.2, fat: 3.7, carb: 0.2,
+        vitB1: 1.32, vitB2: 0.26, vitB6: 0.49, vitB12: 0.6, niacin: 6.2, folate: 5, vitC: 1, vitA: 2,
+        iron: 0.9, heme: true, calcium: 4, potassium: 380, magnesium: 27, zinc: 2.2, salt: 0.1
+      },
+      {
+        id: `beef_chuck`,
+        name: `牛赤身（肩ロース）`,
+        cat: `protein`,
+        badge: `fe`,
+        tag: `ヘム鉄・亜鉛たっぷり`,
+        sub: `貧血予防に効果的な赤身肉`,
+        defaultG: 100,
+        visualStep: 85,
+        unitLabel: `カット`,
+        kcal: 258, protein: 17.8, fat: 20.8, carb: 0.1,
+        vitB1: 0.08, vitB2: 0.20, vitB6: 0.35, vitB12: 4.6, niacin: 4.1, folate: 9, vitC: 0, vitA: 4,
+        iron: 1.6, heme: true, calcium: 4, potassium: 290, magnesium: 19, zinc: 4.4, salt: 0.1
+      },
+      {
+        id: `chicken_breast`,
+        name: `鶏むね肉（皮なし）`,
+        cat: `protein`,
+        badge: `b1`,
+        tag: `良質たんぱく・ビタミンB6`,
+        sub: `低脂肪で体づくりに最適`,
+        defaultG: 100,
+        visualStep: 85,
+        unitLabel: `切れ`,
+        kcal: 113, protein: 23.3, fat: 1.9, carb: 0.0,
+        vitB1: 0.10, vitB2: 0.10, vitB6: 0.64, vitB12: 0.3, niacin: 11.6, folate: 8, vitC: 2, vitA: 12,
+        iron: 0.3, heme: true, calcium: 4, potassium: 370, magnesium: 29, zinc: 0.7, salt: 0.1
+      },
+      {
+        id: `salmon`,
+        name: `銀鮭（切り身）`,
+        cat: `protein`,
+        badge: `min`,
+        tag: `ビタミンD・B12豊富`,
+        sub: `80g超で1切れ→2切れに増量`,
+        defaultG: 80,
+        visualStep: 80,
+        unitLabel: `切れ`,
+        kcal: 196, protein: 20.1, fat: 12.1, carb: 0.1,
+        vitB1: 0.18, vitB2: 0.19, vitB6: 0.45, vitB12: 6.8, niacin: 7.5, folate: 13, vitC: 0, vitA: 32,
+        iron: 0.5, heme: true, calcium: 14, potassium: 350, magnesium: 28, zinc: 0.6, salt: 0.2
+      },
+      {
+        id: `clams`,
+        name: `あさり（むき身）`,
+        cat: `protein`,
+        badge: `fe`,
+        tag: `ヘム鉄＆ビタミンB12`,
+        sub: `焼き蒸しや汁物に深い出汁`,
+        defaultG: 45,
+        visualStep: 20,
+        unitLabel: `盛り`,
+        kcal: 30, protein: 6.0, fat: 0.3, carb: 0.4,
+        vitB1: 0.02, vitB2: 0.21, vitB6: 0.09, vitB12: 52.4, niacin: 1.6, folate: 16, vitC: 0, vitA: 17,
+        iron: 3.8, heme: true, calcium: 66, potassium: 140, magnesium: 100, zinc: 1.0, salt: 1.2
+      },
+      {
+        id: `egg`,
+        name: `鶏卵（全卵）`,
+        cat: `protein`,
+        badge: `b1`,
+        tag: `良質たんぱく・ビタミンB2`,
+        sub: `50g超で1個→2個に増量`,
+        defaultG: 50,
+        visualStep: 50,
+        unitLabel: `個`,
+        kcal: 142, protein: 12.2, fat: 10.2, carb: 0.4,
+        vitB1: 0.06, vitB2: 0.43, vitB6: 0.08, vitB12: 1.1, niacin: 0.1, folate: 49, vitC: 0, vitA: 210,
+        iron: 1.5, heme: false, calcium: 46, potassium: 120, magnesium: 10, zinc: 1.1, salt: 0.3
+      },
+      {
+        id: `tofu`,
+        name: `木綿豆腐`,
+        cat: `protein`,
+        badge: `min`,
+        tag: `カルシウム・植物たんぱく`,
+        sub: `副菜にも汁物にも万能`,
+        defaultG: 100,
+        visualStep: 50,
+        unitLabel: `丁分`,
+        kcal: 73, protein: 7.0, fat: 4.9, carb: 1.5,
+        vitB1: 0.07, vitB2: 0.03, vitB6: 0.05, vitB12: 0.0, niacin: 0.3, folate: 12, vitC: 0, vitA: 0,
+        iron: 1.5, heme: false, calcium: 93, potassium: 110, magnesium: 57, zinc: 0.6, salt: 0.0
+      },
+      {
+        id: `spinach`,
+        name: `ほうれん草`,
+        cat: `green`,
+        badge: `vit`,
+        tag: `葉酸・鉄・ビタミンA/C`,
+        sub: `ゆでると水溶性栄養が流れやすい`,
+        defaultG: 70,
+        visualStep: 35,
+        unitLabel: `束分`,
+        kcal: 18, protein: 2.2, fat: 0.4, carb: 3.1,
+        vitB1: 0.11, vitB2: 0.20, vitB6: 0.14, vitB12: 0.0, niacin: 0.6, folate: 210, vitC: 35, vitA: 350,
+        iron: 2.0, heme: false, calcium: 49, potassium: 690, magnesium: 69, zinc: 0.7, salt: 0.0
+      },
+      {
+        id: `broccoli`,
+        name: `ブロッコリー`,
+        cat: `green`,
+        badge: `vit`,
+        tag: `ビタミンC・葉酸たっぷり`,
+        sub: `電子レンジや蒸し調理でC保持`,
+        defaultG: 60,
+        visualStep: 30,
+        unitLabel: `房分`,
+        kcal: 37, protein: 5.4, fat: 0.6, carb: 6.6,
+        vitB1: 0.17, vitB2: 0.23, vitB6: 0.30, vitB12: 0.0, niacin: 1.1, folate: 220, vitC: 140, vitA: 77,
+        iron: 1.3, heme: false, calcium: 50, potassium: 460, magnesium: 27, zinc: 0.8, salt: 0.0
+      },
+      {
+        id: `carrot`,
+        name: `にんじん`,
+        cat: `green`,
+        badge: `vit`,
+        tag: `β-カロテン豊富`,
+        sub: `油炒めで吸収率がグンとUP`,
+        defaultG: 40,
+        visualStep: 25,
+        unitLabel: `盛り`,
+        kcal: 35, protein: 0.7, fat: 0.2, carb: 8.3,
+        vitB1: 0.07, vitB2: 0.06, vitB6: 0.09, vitB12: 0.0, niacin: 0.4, folate: 25, vitC: 6, vitA: 720,
+        iron: 0.2, heme: false, calcium: 28, potassium: 300, magnesium: 10, zinc: 0.2, salt: 0.1
+      },
+      {
+        id: `onion`,
+        name: `玉ねぎ`,
+        cat: `pale`,
+        badge: `b1`,
+        tag: `アリシンでB1吸収UP`,
+        sub: `豚肉との食べ合わせが最強`,
+        defaultG: 60,
+        visualStep: 35,
+        unitLabel: `盛り`,
+        kcal: 33, protein: 1.0, fat: 0.1, carb: 7.6,
+        vitB1: 0.03, vitB2: 0.01, vitB6: 0.16, vitB12: 0.0, niacin: 0.1, folate: 23, vitC: 7, vitA: 0,
+        iron: 0.2, heme: false, calcium: 17, potassium: 150, magnesium: 9, zinc: 0.2, salt: 0.0
+      },
+      {
+        id: `cabbage`,
+        name: `キャベツ`,
+        cat: `pale`,
+        badge: `vit`,
+        tag: `ビタミンC・食物繊維`,
+        sub: `千切りや浅漬け・炒め物に`,
+        defaultG: 70,
+        visualStep: 35,
+        unitLabel: `盛り`,
+        kcal: 21, protein: 1.3, fat: 0.2, carb: 5.2,
+        vitB1: 0.04, vitB2: 0.03, vitB6: 0.11, vitB12: 0.0, niacin: 0.2, folate: 78, vitC: 41, vitA: 4,
+        iron: 0.3, heme: false, calcium: 43, potassium: 200, magnesium: 14, zinc: 0.2, salt: 0.0
+      },
+      {
+        id: `turnip`,
+        name: `かぶ（葉つき）`,
+        cat: `pale`,
+        badge: `vit`,
+        tag: `ビタミンC・葉にミネラル`,
+        sub: `焼き蒸しや浅漬けにぴったり`,
+        defaultG: 70,
+        visualStep: 40,
+        unitLabel: `切れ`,
+        kcal: 20, protein: 0.9, fat: 0.1, carb: 4.3,
+        vitB1: 0.04, vitB2: 0.06, vitB6: 0.09, vitB12: 0.0, niacin: 0.5, folate: 48, vitC: 25, vitA: 72,
+        iron: 0.4, heme: false, calcium: 40, potassium: 290, magnesium: 12, zinc: 0.2, salt: 0.0
+      },
+      {
+        id: `mushroom`,
+        name: `マッシュルーム`,
+        cat: `pale`,
+        badge: `b1`,
+        tag: `ビタミンB2・カリウム`,
+        sub: `焼くと旨味と香りが引き立つ`,
+        defaultG: 40,
+        visualStep: 25,
+        unitLabel: `盛り`,
+        kcal: 15, protein: 2.9, fat: 0.3, carb: 2.0,
+        vitB1: 0.09, vitB2: 0.27, vitB6: 0.09, vitB12: 0.0, niacin: 4.0, folate: 44, vitC: 1, vitA: 0,
+        iron: 0.3, heme: false, calcium: 5, potassium: 340, magnesium: 11, zinc: 0.6, salt: 0.0
+      },
+      {
+        id: `cucumber`,
+        name: `きゅうり`,
+        cat: `pale`,
+        badge: `min`,
+        tag: `カリウム・みずみずしさ`,
+        sub: `浅漬けやサラダの定番`,
+        defaultG: 50,
+        visualStep: 30,
+        unitLabel: `盛り`,
+        kcal: 13, protein: 1.0, fat: 0.1, carb: 3.0,
+        vitB1: 0.03, vitB2: 0.03, vitB6: 0.05, vitB12: 0.0, niacin: 0.2, folate: 25, vitC: 14, vitA: 28,
+        iron: 0.3, heme: false, calcium: 26, potassium: 200, magnesium: 15, zinc: 0.2, salt: 0.0
+      },
+      {
+        id: `daikon`,
+        name: `大根`,
+        cat: `pale`,
+        badge: `vit`,
+        tag: `ビタミンC・消化サポート`,
+        sub: `汁物で煮ると出汁を吸って美味しい`,
+        defaultG: 60,
+        visualStep: 35,
+        unitLabel: `盛り`,
+        kcal: 15, protein: 0.4, fat: 0.1, carb: 3.7,
+        vitB1: 0.02, vitB2: 0.01, vitB6: 0.04, vitB12: 0.0, niacin: 0.3, folate: 34, vitC: 12, vitA: 0,
+        iron: 0.2, heme: false, calcium: 24, potassium: 230, magnesium: 10, zinc: 0.1, salt: 0.0
+      },
+      {
+        id: `wakame`,
+        name: `わかめ（水戻し）`,
+        cat: `sea`,
+        badge: `min`,
+        tag: `マグネシウム・カルシウム`,
+        sub: `汁物や和え物のミネラル源`,
+        defaultG: 20,
+        visualStep: 15,
+        unitLabel: `盛り`,
+        kcal: 16, protein: 1.9, fat: 0.2, carb: 5.6,
+        vitB1: 0.03, vitB2: 0.14, vitB6: 0.02, vitB12: 0.0, niacin: 0.4, folate: 23, vitC: 0, vitA: 65,
+        iron: 0.6, heme: false, calcium: 100, potassium: 51, magnesium: 110, zinc: 0.3, salt: 0.6
+      },
+      {
+        id: `rice`,
+        name: `ごはん（白米）`,
+        cat: `sea`,
+        badge: `b1`,
+        tag: `エネルギー源（炭水化物）`,
+        sub: `150gが茶碗1杯の標準目安`,
+        defaultG: 150,
+        visualStep: 110,
+        unitLabel: `膳分`,
+        kcal: 156, protein: 2.5, fat: 0.3, carb: 37.1,
+        vitB1: 0.02, vitB2: 0.01, vitB6: 0.02, vitB12: 0.0, niacin: 0.2, folate: 3, vitC: 0, vitA: 0,
+        iron: 0.1, heme: false, calcium: 3, potassium: 29, magnesium: 7, zinc: 0.6, salt: 0.0
+      },
+      {
+        id: `miso`,
+        name: `合わせ味噌（汁物用）`,
+        cat: `sea`,
+        badge: `min`,
+        tag: `発酵の旨味・コク`,
+        sub: `1杯あたり15g前後が目安`,
+        defaultG: 15,
+        visualStep: 15,
+        unitLabel: `杯分`,
+        kcal: 192, protein: 12.5, fat: 6.0, carb: 21.9,
+        vitB1: 0.03, vitB2: 0.10, vitB6: 0.06, vitB12: 0.0, niacin: 0.9, folate: 18, vitC: 0, vitA: 0,
+        iron: 4.0, heme: false, calcium: 90, potassium: 440, magnesium: 52, zinc: 0.8, salt: 12.4
+      }
+    ];
+
+    /* =====================================================================
+       2. 調理法ごとの残存率・変化モデル（表11・表1準拠）
+       ===================================================================== */
+    const METHODS = {
+      raw: {
+        id: `raw`,
+        name: `生・そのまま`,
+        icon: `leaf`,
+        badge: `素材そのまま・ロス最小`,
+        pillClass: `pill-same`,
+        pillText: `ほぼ変わらない`,
+        desc: `加熱によるビタミン減少がなく、<ruby>水溶性<rt>すいようせい</rt></ruby>ビタミン（ビタミンC・B群）がそのまま残ります。`,
+        oilFatPer100g: 0,
+        extraSaltPer100g: 0,
+        ret: {
+          kcal: 1.00, protein: 1.00, fat: 1.00, carb: 1.00,
+          vitB1: 1.00, vitB2: 1.00, vitB6: 1.00, vitB12: 1.00, niacin: 1.00, folate: 1.00, vitC: 1.00, vitA: 1.00,
+          iron: 1.00, calcium: 1.00, potassium: 1.00, magnesium: 1.00, zinc: 1.00
+        }
+      },
+      boil: {
+        id: `boil`,
+        name: `ゆでる`,
+        icon: `droplets`,
+        badge: `すっきり食感・流出に注意`,
+        pillClass: `pill-down`,
+        pillText: `水溶性ビタミン減少`,
+        desc: `お湯に溶けやすいビタミンC（約5割減）やビタミンB1（約4〜5割減）、カリウムがゆで汁へ流れ出やすい調理法です。`,
+        oilFatPer100g: 0,
+        extraSaltPer100g: 0,
+        ret: {
+          kcal: 0.98, protein: 0.97, fat: 0.92, carb: 0.95,
+          vitB1: 0.54, vitB2: 0.65, vitB6: 0.66, vitB12: 0.70, niacin: 0.69, folate: 0.60, vitC: 0.46, vitA: 0.90,
+          iron: 0.92, calcium: 0.96, potassium: 0.55, magnesium: 0.50, zinc: 0.90
+        }
+      },
+      steam: {
+        id: `steam`,
+        name: `蒸す・焼き蒸し`,
+        icon: `cloud`,
+        badge: `水分と旨味を逃さない`,
+        pillClass: `pill-up`,
+        pillText: `栄養キープ◎`,
+        desc: `お湯に浸さず蒸気で火を通すため、ビタミンC（約83%残存）やB群の流出が少なく、お肉も肉汁を閉じ込めてジューシーに仕上がります。`,
+        oilFatPer100g: 0,
+        extraSaltPer100g: 0,
+        ret: {
+          kcal: 0.99, protein: 0.99, fat: 0.95, carb: 0.98,
+          vitB1: 0.73, vitB2: 0.90, vitB6: 0.82, vitB12: 0.67, niacin: 0.90, folate: 0.56, vitC: 0.83, vitA: 0.96,
+          iron: 0.98, calcium: 0.99, potassium: 0.92, magnesium: 0.92, zinc: 0.97
+        }
+      },
+      stirfry: {
+        id: `stirfry`,
+        name: `油で炒める`,
+        icon: `flame`,
+        badge: `油のツヤ・香ばしい焼き色`,
+        pillClass: `pill-up`,
+        pillText: `脂溶性ビタミン吸収UP`,
+        desc: `油でコーティングしてメイラード反応（香ばしい焼き色）を起こすため、水溶性の流出を抑えつつβ-カロテン（ビタミンA）の吸収効率が高まります（油分が少量加わります）。`,
+        oilFatPer100g: 3.5,
+        extraSaltPer100g: 0,
+        ret: {
+          kcal: 1.00, protein: 0.99, fat: 1.00, carb: 0.98,
+          vitB1: 0.85, vitB2: 0.86, vitB6: 0.76, vitB12: 0.78, niacin: 1.05, folate: 0.39, vitC: 0.71, vitA: 1.08,
+          iron: 0.98, calcium: 1.00, potassium: 0.88, magnesium: 0.88, zinc: 0.98
+        }
+      },
+      microwave: {
+        id: `microwave`,
+        name: `電子レンジ`,
+        icon: `zap`,
+        badge: `時短・水を使わず保持`,
+        pillClass: `pill-up`,
+        pillText: `葉酸・ビタミンC保持◎`,
+        desc: `短時間・水を使わずに加熱するため、葉酸（約100%）やビタミンC（約80%）、ビタミンB2（約91%）がしっかり残ります。`,
+        oilFatPer100g: 0,
+        extraSaltPer100g: 0,
+        ret: {
+          kcal: 1.00, protein: 0.99, fat: 0.97, carb: 0.99,
+          vitB1: 0.75, vitB2: 0.91, vitB6: 0.87, vitB12: 0.74, niacin: 1.04, folate: 1.02, vitC: 0.80, vitA: 0.98,
+          iron: 0.99, calcium: 1.00, potassium: 0.95, magnesium: 0.95, zinc: 0.99
+        }
+      },
+      soup: {
+        id: `soup`,
+        name: `汁ごと煮る`,
+        icon: `soup`,
+        badge: `出汁に溶けた栄養も全部`,
+        pillClass: `pill-up`,
+        pillText: `溶け出た栄養も摂取`,
+        desc: `汁に溶け出たビタミンB群（84〜100%）やミネラル（カリウム・マグネシウム約98%）も、スープと一緒に丸ごと食べられます。`,
+        oilFatPer100g: 0,
+        extraSaltPer100g: 0,
+        ret: {
+          kcal: 1.00, protein: 0.99, fat: 0.98, carb: 0.99,
+          vitB1: 0.85, vitB2: 1.00, vitB6: 0.96, vitB12: 0.84, niacin: 0.94, folate: 0.80, vitC: 0.47, vitA: 0.95,
+          iron: 0.99, calcium: 1.00, potassium: 0.98, magnesium: 0.98, zinc: 0.99
+        }
+      },
+      pickle: {
+        id: `pickle`,
+        name: `浅漬け・和える`,
+        icon: `sparkles`,
+        badge: `非加熱・シャキッと爽やか`,
+        pillClass: `pill-same`,
+        pillText: `ビタミン約8〜9割保持`,
+        desc: `加熱しないためビタミンB1（約90%）やビタミンC（約78%）がよく残ります（塩揉み・漬け汁由来の塩分がわずかに加わります）。`,
+        oilFatPer100g: 0,
+        extraSaltPer100g: 1.0,
+        ret: {
+          kcal: 1.00, protein: 0.99, fat: 1.00, carb: 0.98,
+          vitB1: 0.90, vitB2: 0.89, vitB6: 1.00, vitB12: 0.95, niacin: 1.00, folate: 0.88, vitC: 0.78, vitA: 0.98,
+          iron: 0.98, calcium: 0.98, potassium: 0.82, magnesium: 0.88, zinc: 0.98
+        }
+      }
+    };
+
+    const SLOTS = [
+      { id: `main`,   label: `主菜`,         dishTitle: `主菜プレート`,       allowedMethods: [`steam`, `stirfry`, `boil`, `microwave`, `raw`] },
+      { id: `side`,   label: `副菜`,         dishTitle: `副菜・小鉢`,         allowedMethods: [`boil`, `stirfry`, `microwave`, `steam`, `raw`] },
+      { id: `soup`,   label: `汁物`,         dishTitle: `汁物・お椀`,         allowedMethods: [`soup`, `boil`, `microwave`] },
+      { id: `pickle`, label: `漬物・添え物`, dishTitle: `漬物・添え皿`,       allowedMethods: [`pickle`, `raw`, `boil`] },
+      { id: `staple`, label: `主食（ごはん）`, dishTitle: `主食・お茶碗`,     allowedMethods: [`steam`, `stirfry`, `microwave`] }
+    ];
+
+    /* 1食あたりの目標基準値（成長期・1日必要量の約1/3目安） */
+    const TARGETS = {
+      kcal: 700,
+      carb: 95,
+      protein: 24,
+      fat: 20,
+      vitB1: 0.43,
+      vitB2: 0.48,
+      vitB6: 0.45,
+      vitB12: 0.8,
+      niacin: 4.5,
+      folate: 80,
+      vitC: 33,
+      vitA: 260,
+      iron: 3.3,
+      calcium: 270,
+      potassium: 800,
+      magnesium: 100,
+      zinc: 3.0,
+      salt: 2.5
+    };
+
+    const PRESETS = {
+      yakimushi: {
+        main:   { method: `steam`,  items: [{ id: `pork_loin`, g: 120 }, { id: `clams`, g: 45 }, { id: `onion`, g: 60 }, { id: `turnip`, g: 60 }, { id: `mushroom`, g: 40 }] },
+        side:   { method: `boil`,   items: [{ id: `spinach`, g: 70 }, { id: `carrot`, g: 30 }] },
+        soup:   { method: `soup`,   items: [{ id: `tofu`, g: 50 }, { id: `wakame`, g: 15 }, { id: `miso`, g: 15 }] },
+        pickle: { method: `pickle`, items: [{ id: `cucumber`, g: 45 }, { id: `daikon`, g: 40 }] },
+        staple: { method: `steam`,  items: [{ id: `rice`, g: 150 }] }
+      },
+      stamina: {
+        main:   { method: `stirfry`, items: [{ id: `pork_lean`, g: 120 }, { id: `onion`, g: 70 }, { id: `carrot`, g: 45 }, { id: `cabbage`, g: 65 }] },
+        side:   { method: `microwave`, items: [{ id: `broccoli`, g: 60 }, { id: `egg`, g: 55 }] },
+        soup:   { method: `soup`,    items: [{ id: `daikon`, g: 50 }, { id: `wakame`, g: 15 }, { id: `miso`, g: 15 }] },
+        pickle: { method: `pickle`,  items: [{ id: `turnip`, g: 50 }] },
+        staple: { method: `steam`,   items: [{ id: `rice`, g: 180 }] }
+      },
+      iron_boost: {
+        main:   { method: `stirfry`, items: [{ id: `salmon`, g: 85 }, { id: `spinach`, g: 65 }, { id: `mushroom`, g: 40 }] },
+        side:   { method: `microwave`, items: [{ id: `broccoli`, g: 65 }, { id: `tofu`, g: 60 }] },
+        soup:   { method: `soup`,    items: [{ id: `clams`, g: 50 }, { id: `onion`, g: 40 }, { id: `miso`, g: 12 }] },
+        pickle: { method: `raw`,     items: [{ id: `cabbage`, g: 55 }] },
+        staple: { method: `steam`,   items: [{ id: `rice`, g: 160 }] }
+      },
+      empty: {
+        main:   { method: `stirfry`, items: [] },
+        side:   { method: `boil`,    items: [] },
+        soup:   { method: `soup`,    items: [] },
+        pickle: { method: `pickle`,  items: [] },
+        staple: { method: `steam`,   items: [] }
+      }
+    };
+
+    /* =====================================================================
+       3. アプリ状態管理
+       ===================================================================== */
+    let appState = {
+      activeSlot: `main`,
+      detailMode: false,
+      presetId: `yakimushi`,
+      catFilter: `all`,
+      searchQuery: ``,
+      plates: JSON.parse(JSON.stringify(PRESETS.yakimushi))
+    };
+
+    function getIngredientById(id) {
+      return INGREDIENTS.find(function (item) { return item.id === id; }) || null;
+    }
+
+    function getSlotMeta(slotId) {
+      return SLOTS.find(function (s) { return s.id === slotId; }) || SLOTS[0];
+    }
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    /* =====================================================================
+       4. 栄養計算エンジン（生 vs 調理後・5大栄養素達成率）
+       ===================================================================== */
+    function getItemRetention(ingId, methodId, nutrientKey) {
+      const m = METHODS[methodId] || METHODS.raw;
+      /* ほうれん草は文科省・表1の実測データで補正 */
+      if (ingId === `spinach`) {
+        if (methodId === `boil`) {
+          if (nutrientKey === `folate`) return 0.37;
+          if (nutrientKey === `vitC`) return 0.37;
+          if (nutrientKey === `vitA`) return 0.90;
+          if (nutrientKey === `potassium`) return 0.50;
+          if (nutrientKey === `calcium`) return 0.98;
+          if (nutrientKey === `magnesium`) return 0.41;
+        }
+        if (methodId === `stirfry`) {
+          if (nutrientKey === `folate`) return 0.39;
+          if (nutrientKey === `vitC`) return 0.34;
+          if (nutrientKey === `vitA`) return 1.04;
+          if (nutrientKey === `potassium`) return 0.44;
+          if (nutrientKey === `calcium`) return 1.04;
+          if (nutrientKey === `magnesium`) return 0.43;
+        }
+      }
+      /* ブロッコリー電子レンジはデータ通り保持率が高い */
+      if (ingId === `broccoli` && methodId === `microwave` && nutrientKey === `vitC`) {
+        return 0.95;
+      }
+      return (m.ret && typeof m.ret[nutrientKey] === 'number') ? m.ret[nutrientKey] : 1.0;
+    }
+
+    function computeMealTotals() {
+      const keys = [`kcal`, `protein`, `fat`, `carb`, `vitB1`, `vitB2`, `vitB6`, `vitB12`, `niacin`, `folate`, `vitC`, `vitA`, `iron`, `calcium`, `potassium`, `magnesium`, `zinc`, `salt`];
+      const rawTotals = {};
+      const cookedTotals = {};
+      keys.forEach(function (k) { rawTotals[k] = 0; cookedTotals[k] = 0; });
+
+      let totalOilAddedFat = 0;
+      let totalExtraSalt = 0;
+
+      SLOTS.forEach(function (slotMeta) {
+        const slot = appState.plates[slotMeta.id];
+        if (!slot || !Array.isArray(slot.items)) return;
+        const m = METHODS[slot.method] || METHODS.raw;
+
+        let slotNonSeasoningG = 0;
+        slot.items.forEach(function (entry) {
+          const ing = getIngredientById(entry.id);
+          if (!ing) return;
+          const g = Math.max(0, Number(entry.g) || 0);
+          const factor = g / 100;
+          if (ing.id !== `miso` && ing.id !== `rice`) {
+            slotNonSeasoningG += g;
+          }
+          keys.forEach(function (k) {
+            const baseVal = (ing[k] || 0) * factor;
+            rawTotals[k] += baseVal;
+            if (k === `salt`) {
+              cookedTotals[k] += baseVal;
+            } else {
+              cookedTotals[k] += baseVal * getItemRetention(ing.id, slot.method, k);
+            }
+          });
+        });
+
+        if (m.oilFatPer100g > 0 && slotNonSeasoningG > 0) {
+          const addedFat = (slotNonSeasoningG / 100) * m.oilFatPer100g;
+          totalOilAddedFat += addedFat;
+          cookedTotals.fat += addedFat;
+          cookedTotals.kcal += addedFat * 9;
+        }
+        if (m.extraSaltPer100g > 0 && slotNonSeasoningG > 0) {
+          const addedSalt = (slotNonSeasoningG / 100) * m.extraSaltPer100g;
+          totalExtraSalt += addedSalt;
+          cookedTotals.salt += addedSalt;
+        }
+      });
+
+      /* 5大栄養素の1食目標達成率（%）を計算 */
+      function computeVitaminScore(t) {
+        const sub = [
+          Math.min(130, (t.vitB1 / TARGETS.vitB1) * 100),
+          Math.min(130, (t.vitB2 / TARGETS.vitB2) * 100),
+          Math.min(130, (t.vitC / TARGETS.vitC) * 100),
+          Math.min(130, (t.vitA / TARGETS.vitA) * 100)
+        ];
+        return sub.reduce(function (a, b) { return a + b; }, 0) / sub.length;
+      }
+
+      function computeMineralScore(t) {
+        const sub = [
+          Math.min(130, (t.iron / TARGETS.iron) * 100),
+          Math.min(130, (t.calcium / TARGETS.calcium) * 100),
+          Math.min(130, (t.potassium / TARGETS.potassium) * 100),
+          Math.min(130, (t.magnesium / TARGETS.magnesium) * 100)
+        ];
+        return sub.reduce(function (a, b) { return a + b; }, 0) / sub.length;
+      }
+
+      return {
+        raw: rawTotals,
+        cooked: cookedTotals,
+        oilAddedFat: totalOilAddedFat,
+        extraSalt: totalExtraSalt,
+        five: {
+          carb: { rawPct: (rawTotals.carb / TARGETS.carb) * 100, cookedPct: (cookedTotals.carb / TARGETS.carb) * 100, rawVal: rawTotals.carb, cookedVal: cookedTotals.carb, unit: `g`, target: TARGETS.carb },
+          protein: { rawPct: (rawTotals.protein / TARGETS.protein) * 100, cookedPct: (cookedTotals.protein / TARGETS.protein) * 100, rawVal: rawTotals.protein, cookedVal: cookedTotals.protein, unit: `g`, target: TARGETS.protein },
+          fat: { rawPct: (rawTotals.fat / TARGETS.fat) * 100, cookedPct: (cookedTotals.fat / TARGETS.fat) * 100, rawVal: rawTotals.fat, cookedVal: cookedTotals.fat, unit: `g`, target: TARGETS.fat },
+          vitamin: { rawPct: computeVitaminScore(rawTotals), cookedPct: computeVitaminScore(cookedTotals) },
+          mineral: { rawPct: computeMineralScore(rawTotals), cookedPct: computeMineralScore(cookedTotals) }
+        }
+      };
+    }
+
+    /* =====================================================================
+       5. メッセンジャー風アバターSVGイラスト生成（色トークン準拠）
+       ===================================================================== */
+    function getIngredientMiniArtwork(id) {
+      switch (id) {
+        case `pork_loin`:
+          return `<path d="M10 28 C10 15, 22 10, 35 13 C42 15, 44 24, 38 33 C32 40, 14 38, 10 28 Z" style="fill: var(--food-pork-meat);" />
+                  <path d="M12 19 C17 12, 29 10, 38 15 C32 16, 20 18, 13 24 Z" style="fill: var(--food-pork-fat);" />
+                  <path d="M18 27 Q26 24 33 27" style="stroke: var(--food-pork-fat); stroke-width: 2; fill: none; stroke-linecap: round;" />`;
+        case `pork_lean`:
+          return `<rect x="11" y="15" width="26" height="19" rx="7" style="fill: var(--food-pork-meat);" />
+                  <path d="M16 21 L32 21 M16 27 L29 27" style="stroke: var(--food-pork-fat); stroke-width: 1.8; stroke-linecap: round; opacity: 0.65;" />`;
+        case `beef_chuck`:
+          return `<path d="M9 26 C9 16, 18 13, 31 14 C40 15, 42 25, 36 33 C28 38, 11 35, 9 26 Z" style="fill: var(--food-beef-meat);" />
+                  <path d="M15 20 Q23 24 32 19 M17 28 Q26 25 33 29" style="stroke: var(--food-pork-fat); stroke-width: 1.6; fill: none; stroke-linecap: round; opacity: 0.8;" />`;
+        case `chicken_breast`:
+          return `<path d="M11 25 C12 15, 25 12, 37 18 C41 21, 38 31, 29 34 C19 37, 10 33, 11 25 Z" style="fill: var(--food-chicken);" />
+                  <path d="M17 23 Q26 21 32 25" style="stroke: var(--food-rice); stroke-width: 2; fill: none; stroke-linecap: round; opacity: 0.7;" />`;
+        case `salmon`:
+          return `<path d="M10 31 L14 14 C24 12, 36 16, 40 24 L34 34 C24 35, 15 34, 10 31 Z" style="fill: var(--food-salmon);" />
+                  <path d="M10 31 C18 34, 27 34, 34 34" style="stroke: var(--food-salmon-skin); stroke-width: 3; stroke-linecap: round;" />
+                  <path d="M16 17 L19 29 M23 16 L26 30 M30 19 L32 30" style="stroke: var(--food-salmon-stripe); stroke-width: 1.8; stroke-linecap: round;" />`;
+        case `clams`:
+          return `<path d="M11 29 C11 18, 22 13, 30 22 C24 31, 15 33, 11 29 Z" style="fill: var(--food-clam-shell);" />
+                  <path d="M21 32 C23 22, 35 19, 39 27 C34 34, 25 35, 21 32 Z" style="fill: var(--food-clam-meat);" />`;
+        case `egg`:
+          return `<ellipse cx="25" cy="25" rx="13" ry="15" style="fill: var(--food-egg-shell);" />
+                  <circle cx="25" cy="27" r="6.5" style="fill: var(--food-egg-yolk);" />`;
+        case `tofu`:
+          return `<polygon points="12,19 25,13 38,19 25,25" style="fill: var(--food-tofu);" />
+                  <polygon points="12,19 25,25 25,37 12,31" style="fill: var(--food-tofu-edge);" />
+                  <polygon points="25,25 38,19 38,31 25,37" style="fill: var(--food-tofu);" />`;
+        case `spinach`:
+          return `<path d="M15 35 C12 24, 17 13, 25 11 C28 19, 26 29, 21 35 Z" style="fill: var(--food-spinach);" />
+                  <path d="M22 36 C21 24, 28 14, 36 15 C36 25, 31 32, 24 36 Z" style="fill: var(--food-spinach-stem);" />`;
+        case `broccoli`:
+          return `<path d="M22 25 L28 25 L27 37 L23 37 Z" style="fill: var(--food-broccoli-stem);" />
+                  <circle cx="19" cy="21" r="6.5" style="fill: var(--food-broccoli);" />
+                  <circle cx="26" cy="17" r="7" style="fill: var(--food-broccoli);" />
+                  <circle cx="32" cy="22" r="6" style="fill: var(--food-broccoli);" />`;
+        case `carrot`:
+          return `<circle cx="21" cy="22" r="8" style="fill: var(--food-carrot);" />
+                  <circle cx="21" cy="22" r="3.5" style="fill: var(--food-carrot-core);" />
+                  <circle cx="32" cy="29" r="7" style="fill: var(--food-carrot);" />
+                  <circle cx="32" cy="29" r="3" style="fill: var(--food-carrot-core);" />`;
+        case `onion`:
+          return `<circle cx="25" cy="25" r="12" style="fill: var(--food-onion);" />
+                  <circle cx="25" cy="25" r="8" style="fill: none; stroke: var(--food-onion-ring); stroke-width: 2;" />
+                  <circle cx="25" cy="25" r="4" style="fill: none; stroke: var(--food-onion-ring); stroke-width: 1.6;" />`;
+        case `cabbage`:
+          return `<circle cx="25" cy="25" r="13" style="fill: var(--food-cabbage);" />
+                  <path d="M18 16 Q26 24 33 17 M15 26 Q25 32 35 25" style="stroke: var(--food-cabbage-vein); stroke-width: 2; fill: none; stroke-linecap: round;" />`;
+        case `turnip`:
+          return `<path d="M25 10 L21 17 M25 10 L25 18 M25 10 L29 17" style="stroke: var(--food-turnip-leaf); stroke-width: 3; stroke-linecap: round;" />
+                  <circle cx="25" cy="28" r="10" style="fill: var(--food-turnip);" />`;
+        case `mushroom`:
+          return `<path d="M21 25 L29 25 L28 36 L22 36 Z" style="fill: var(--food-mushroom-gill);" />
+                  <path d="M12 25 C12 15, 38 15, 38 25 Z" style="fill: var(--food-mushroom);" />`;
+        case `cucumber`:
+          return `<ellipse cx="22" cy="23" rx="9" ry="7" style="fill: var(--food-cucumber);" />
+                  <ellipse cx="22" cy="23" rx="6" ry="4.5" style="fill: var(--food-cucumber-core);" />
+                  <ellipse cx="30" cy="29" rx="8" ry="6" style="fill: var(--food-cucumber);" />
+                  <ellipse cx="30" cy="29" rx="5" ry="3.8" style="fill: var(--food-cucumber-core);" />`;
+        case `daikon`:
+          return `<rect x="13" y="16" width="14" height="14" rx="3" style="fill: var(--food-daikon); stroke: var(--food-daikon-edge); stroke-width: 1.5;" />
+                  <rect x="23" y="21" width="14" height="14" rx="3" style="fill: var(--food-daikon); stroke: var(--food-daikon-edge); stroke-width: 1.5;" />`;
+        case `wakame`:
+          return `<path d="M13 30 C16 20, 22 28, 25 18 C28 28, 34 18, 37 28" style="stroke: var(--food-wakame); stroke-width: 5.5; fill: none; stroke-linecap: round;" />`;
+        case `rice`:
+          return `<path d="M12 28 C14 15, 36 15, 38 28 Z" style="fill: var(--food-rice);" />
+                  <path d="M12 28 L38 28 C36 35, 14 35, 12 28 Z" style="fill: var(--plate-kobachi-rim);" />`;
+        case `miso`:
+          return `<circle cx="25" cy="25" r="11" style="fill: var(--food-miso);" />
+                  <path d="M19 23 Q25 19 31 24" style="stroke: var(--oil-highlight); stroke-width: 1.8; fill: none; opacity: 0.55;" />`;
+        default:
+          return `<circle cx="25" cy="25" r="10" style="fill: var(--primary);" />`;
+      }
+    }
+
+    function renderAvatarHTML(ing, small) {
+      const sizeClass = small ? `food-avatar is-small` : `food-avatar`;
+      const catAttr = ing.cat === `green` ? `green` : (ing.cat === `sea` ? `sea` : (ing.cat === `pale` ? `pale` : `protein`));
+      return `<span class="${sizeClass}" data-cat="${catAttr}" aria-hidden="true">
+        <svg viewBox="0 0 50 50" width="${small ? 42 : 52}" height="${small ? 42 : 52}">
+          ${getIngredientMiniArtwork(ing.id)}
+        </svg>
+        <span class="avatar-dot" data-badge="${ing.badge}"></span>
+      </span>`;
+    }
+
+    /* =====================================================================
+       6. 動的増量ビジュアルプレートSVG生成（g数で個数増＆油炒め・焼き色質感）
+       ===================================================================== */
+    function getVisualPieceCount(ing, grams) {
+      if (grams <= 0) return 0;
+      return Math.min(6, Math.max(1, Math.ceil(grams / ing.visualStep)));
+    }
+
+    function getPortionDisplayLabel(ing, grams) {
+      const count = getVisualPieceCount(ing, grams);
+      if (ing.id === `egg`) return `${count}個分`;
+      if (ing.id === `salmon`) return `${count}切れ分`;
+      if (ing.id === `pork_loin`) return `${count}枚分`;
+      if (ing.id === `rice`) return grams >= 210 ? `大盛り (${count}膳)` : (grams <= 100 ? `小盛り` : `並盛り1膳`);
+      return count > 1 ? `ボリューム×${count}` : `1人前目安`;
+    }
+
+    function renderFoodPieceSVG(ingId, methodId, x, y, idx) {
+      const isStirfry = methodId === `stirfry`;
+      const isSteam = methodId === `steam`;
+      const isBoil = methodId === `boil`;
+      const isRaw = methodId === `raw`;
+      const isPickle = methodId === `pickle`;
+      const isCooked = !isRaw && !isPickle;
+      const rot = ((idx * 37) % 28) - 14;
+
+      let shape = ``;
+      let searOverlay = ``;
+      let glossOverlay = ``;
+
+      switch (ingId) {
+        case `pork_loin`:
+        case `pork_lean`:
+          shape = `<path d="M-40,-14 C-38,-28 -10,-30 16,-24 C36,-18 42,0 32,16 C18,28 -26,24 -40,-14 Z" style="fill: var(${isCooked ? '--food-pork-cooked' : '--food-pork-meat'});" />
+                   <path d="M-34,-18 C-16,-28 12,-27 26,-16 C12,-14 -14,-15 -34,-18 Z" style="fill: var(--food-pork-fat); opacity: 0.9;" />`;
+          if (isStirfry || isSteam) {
+            searOverlay = `<path d="M-24,-6 L18,-10 M-20,6 L22,2 M-10,14 L14,12" style="stroke: var(--sear-crust); stroke-width: 3.5; stroke-linecap: round; opacity: ${isStirfry ? 0.85 : 0.55};" />`;
+          }
+          glossOverlay = `<path d="M-26,-12 Q-2,-20 20,-10" style="stroke: var(--oil-highlight); stroke-width: 3.2; fill: none; stroke-linecap: round; opacity: ${isStirfry ? 0.82 : (isSteam ? 0.5 : 0.15)};" />`;
+          break;
+
+        case `beef_chuck`:
+          shape = `<rect x="-36" y="-20" width="72" height="40" rx="14" style="fill: var(${isCooked ? '--food-beef-cooked' : '--food-beef-meat'});" />
+                   <path d="M-24,-8 Q0,-2 22,-10 M-18,8 Q4,4 24,10" style="stroke: var(--food-pork-fat); stroke-width: 2; fill: none; opacity: 0.55;" />`;
+          if (isStirfry || isSteam) {
+            searOverlay = `<path d="M-26,-10 L26,-10 M-22,2 L24,2 M-16,12 L18,12" style="stroke: var(--sear-crust); stroke-width: 3; stroke-linecap: round; opacity: 0.78;" />`;
+          }
+          glossOverlay = `<ellipse cx="-8" cy="-8" rx="18" ry="5" style="fill: var(--oil-highlight); opacity: ${isStirfry ? 0.45 : 0.18};" />`;
+          break;
+
+        case `chicken_breast`:
+          shape = `<path d="M-34,-10 C-30,-24 8,-24 30,-10 C38,-2 30,16 8,18 C-16,20 -36,6 -34,-10 Z" style="fill: var(${isCooked ? '--food-chicken-cooked' : '--food-chicken'});" />`;
+          if (isStirfry || isSteam) {
+            searOverlay = `<path d="M-18,-6 Q0,-12 18,-4 M-14,6 Q4,2 20,8" style="stroke: var(--sear-amber); stroke-width: 3; fill: none; stroke-linecap: round; opacity: ${isStirfry ? 0.85 : 0.45};" />`;
+          }
+          glossOverlay = `<path d="M-20,-10 Q0,-16 18,-8" style="stroke: var(--oil-highlight); stroke-width: 3; fill: none; stroke-linecap: round; opacity: ${isStirfry ? 0.8 : 0.25};" />`;
+          break;
+
+        case `salmon`:
+          shape = `<path d="M-40,14 L-30,-18 C-4,-24 26,-14 38,4 L26,20 C2,24 -22,20 -40,14 Z" style="fill: var(--food-salmon);" />
+                   <path d="M-40,14 C-18,22 6,22 26,20" style="stroke: var(--food-salmon-skin); stroke-width: 5; fill: none; stroke-linecap: round;" />
+                   <path d="M-24,-12 L-18,12 M-8,-14 L-2,14 M10,-10 L14,14" style="stroke: var(--food-salmon-stripe); stroke-width: 2.8; stroke-linecap: round;" />`;
+          if (isStirfry || isSteam) {
+            searOverlay = `<path d="M-28,12 C-8,18 12,18 24,16" style="stroke: var(--sear-crust); stroke-width: 3.5; fill: none; stroke-linecap: round; opacity: 0.7;" />`;
+          }
+          glossOverlay = `<path d="M-22,-10 Q4,-15 24,-2" style="stroke: var(--oil-highlight); stroke-width: 3.5; fill: none; stroke-linecap: round; opacity: ${isStirfry ? 0.85 : 0.4};" />`;
+          break;
+
+        case `egg`:
+          if (isStirfry) {
+            /* 目玉焼き */
+            shape = `<path d="M-26,4 C-30,-16 -8,-26 14,-20 C30,-14 32,8 18,20 C0,28 -22,20 -26,4 Z" style="fill: var(--food-egg-white);" />
+                     <circle cx="2" cy="0" r="11" style="fill: var(--food-egg-yolk);" />`;
+            searOverlay = `<path d="M-24,8 C-20,18 -4,24 14,19" style="stroke: var(--sear-amber); stroke-width: 2.5; fill: none; stroke-linecap: round; opacity: 0.7;" />`;
+            glossOverlay = `<path d="M-3,-5 A7,7 0 0,1 6,-4" style="stroke: var(--oil-highlight); stroke-width: 2.5; fill: none; stroke-linecap: round; opacity: 0.9;" />`;
+          } else {
+            /* ゆで卵 / 蒸し卵 */
+            shape = `<ellipse cx="0" cy="0" rx="22" ry="17" style="fill: var(--food-egg-white); stroke: var(--plate-ceramic-rim); stroke-width: 1.5;" />
+                     <circle cx="0" cy="1" r="9.5" style="fill: var(--food-egg-yolk);" />`;
+            glossOverlay = `<circle cx="-3" cy="-2" r="2.5" style="fill: var(--oil-highlight); opacity: 0.65;" />`;
+          }
+          break;
+
+        case `clams`:
+          shape = `<path d="M-18,4 C-16,-10 -2,-14 6,-4 C0,8 -10,10 -18,4 Z" style="fill: var(--food-clam-shell);" />
+                   <path d="M-2,6 C2,-6 16,-8 20,2 C14,10 4,10 -2,6 Z" style="fill: var(--food-clam-meat);" />`;
+          glossOverlay = `<circle cx="9" cy="1" r="2.5" style="fill: var(--oil-highlight); opacity: ${isStirfry || isSteam ? 0.7 : 0.35};" />`;
+          break;
+
+        case `tofu`:
+          shape = `<polygon points="-16,-6 0,-14 16,-6 0,2" style="fill: var(--food-tofu);" />
+                   <polygon points="-16,-6 0,2 0,16 -16,8" style="fill: var(--food-tofu-edge);" />
+                   <polygon points="0,2 16,-6 16,8 0,16" style="fill: var(--food-tofu);" />`;
+          if (isStirfry) {
+            searOverlay = `<polygon points="-15,-6 0,-13 15,-6 0,1" style="fill: var(--sear-amber); opacity: 0.42;" />`;
+          }
+          glossOverlay = `<path d="M-8,-6 L6,-8" style="stroke: var(--oil-highlight); stroke-width: 2.2; stroke-linecap: round; opacity: ${isStirfry ? 0.78 : 0.25};" />`;
+          break;
+
+        case `spinach`:
+          shape = `<path d="M-18,12 C-22,-4 -10,-20 2,-18 C8,-8 4,6 -6,14 Z" style="fill: var(--food-spinach); opacity: ${isBoil ? 0.9 : 1};" />
+                   <path d="M-4,14 C0,-2 12,-16 22,-10 C20,4 12,12 0,16 Z" style="fill: var(--food-spinach-stem);" />`;
+          glossOverlay = `<path d="M-10,-8 Q0,-12 8,-6" style="stroke: var(--oil-highlight); stroke-width: 2.2; fill: none; stroke-linecap: round; opacity: ${isStirfry ? 0.85 : 0.22};" />`;
+          break;
+
+        case `broccoli`:
+          shape = `<path d="M-5,4 L5,4 L3,18 L-3,18 Z" style="fill: var(--food-broccoli-stem);" />
+                   <circle cx="-8" cy="-3" r="9" style="fill: var(--food-broccoli);" />
+                   <circle cx="0" cy="-9" r="10" style="fill: var(--food-broccoli);" />
+                   <circle cx="9" cy="-2" r="8.5" style="fill: var(--food-broccoli);" />`;
+          if (isStirfry) {
+            searOverlay = `<circle cx="1" cy="-9" r="5" style="fill: var(--sear-amber); opacity: 0.35;" />`;
+          }
+          glossOverlay = `<path d="M-8,-10 Q0,-15 8,-10" style="stroke: var(--oil-highlight); stroke-width: 2.5; fill: none; stroke-linecap: round; opacity: ${isStirfry ? 0.82 : 0.25};" />`;
+          break;
+
+        case `carrot`:
+          shape = `<circle cx="0" cy="0" r="14" style="fill: var(--food-carrot);" />
+                   <circle cx="0" cy="0" r="6" style="fill: var(--food-carrot-core);" />`;
+          if (isStirfry) {
+            searOverlay = `<path d="M-9,-7 Q0,-11 9,-7" style="stroke: var(--sear-crust); stroke-width: 2.5; fill: none; opacity: 0.55;" />`;
+          }
+          glossOverlay = `<path d="M-7,-5 A8,8 0 0,1 6,-5" style="stroke: var(--oil-highlight); stroke-width: 2.5; fill: none; stroke-linecap: round; opacity: ${isStirfry ? 0.85 : 0.3};" />`;
+          break;
+
+        case `onion`:
+          shape = `<ellipse cx="0" cy="0" rx="18" ry="12" style="fill: var(--food-onion);" />
+                   <ellipse cx="0" cy="0" rx="12" ry="7.5" style="fill: none; stroke: var(--food-onion-ring); stroke-width: 2.5;" />`;
+          if (isStirfry || isSteam) {
+            searOverlay = `<ellipse cx="0" cy="0" rx="16" ry="10" style="fill: var(--sear-amber); opacity: ${isStirfry ? 0.38 : 0.18};" />`;
+          }
+          glossOverlay = `<path d="M-10,-6 Q0,-10 10,-6" style="stroke: var(--oil-highlight); stroke-width: 2.2; fill: none; opacity: ${isStirfry ? 0.8 : 0.3};" />`;
+          break;
+
+        case `cabbage`:
+          shape = `<path d="M-20,6 C-18,-12 4,-18 20,-4 C14,12 -6,16 -20,6 Z" style="fill: var(--food-cabbage);" />
+                   <path d="M-12,0 Q2,-6 12,0" style="stroke: var(--food-cabbage-vein); stroke-width: 2.5; fill: none; stroke-linecap: round;" />`;
+          if (isStirfry) {
+            searOverlay = `<path d="M4,-10 Q14,-8 18,-2" style="stroke: var(--sear-crust); stroke-width: 2.5; fill: none; opacity: 0.55;" />`;
+          }
+          glossOverlay = `<path d="M-10,-5 Q0,-10 10,-4" style="stroke: var(--oil-highlight); stroke-width: 2.2; fill: none; opacity: ${isStirfry ? 0.8 : 0.2};" />`;
+          break;
+
+        case `turnip`:
+          shape = `<path d="M-14,4 L0,-14 L14,4 C10,14 -10,14 -14,4 Z" style="fill: var(--food-turnip); stroke: var(--plate-ceramic-rim); stroke-width: 1;" />
+                   <path d="M-6,-12 L-10,-20 M0,-14 L0,-22 M6,-12 L10,-20" style="stroke: var(--food-turnip-leaf); stroke-width: 3; stroke-linecap: round;" />`;
+          if (isStirfry || isSteam) {
+            searOverlay = `<path d="M-8,6 Q0,10 8,6" style="stroke: var(--sear-amber); stroke-width: 2.5; fill: none; opacity: 0.55;" />`;
+          }
+          glossOverlay = `<circle cx="-3" cy="-2" r="2.5" style="fill: var(--oil-highlight); opacity: ${isStirfry ? 0.8 : 0.3};" />`;
+          break;
+
+        case `mushroom`:
+          shape = `<path d="M-5,2 L5,2 L4,14 L-4,14 Z" style="fill: var(--food-mushroom-gill);" />
+                   <path d="M-16,3 C-16,-12 16,-12 16,3 Z" style="fill: var(--food-mushroom);" />`;
+          if (isStirfry || isSteam) {
+            searOverlay = `<path d="M-12,0 C-10,-9 10,-9 12,0" style="fill: var(--sear-amber); opacity: ${isStirfry ? 0.45 : 0.22};" />`;
+          }
+          glossOverlay = `<path d="M-9,-4 Q0,-8 8,-4" style="stroke: var(--oil-highlight); stroke-width: 2.2; fill: none; opacity: ${isStirfry ? 0.82 : 0.25};" />`;
+          break;
+
+        case `cucumber`:
+          shape = `<ellipse cx="0" cy="0" rx="14" ry="10" style="fill: var(--food-cucumber);" />
+                   <ellipse cx="0" cy="0" rx="10" ry="6.8" style="fill: var(--food-cucumber-core);" />`;
+          glossOverlay = `<circle cx="-3" cy="-2" r="2" style="fill: var(--oil-highlight); opacity: ${isPickle ? 0.75 : 0.35};" />`;
+          break;
+
+        case `daikon`:
+          shape = `<rect x="-13" y="-11" width="26" height="22" rx="4" style="fill: var(--food-daikon); stroke: var(--food-daikon-edge); stroke-width: 1.5;" />`;
+          glossOverlay = `<path d="M-8,-6 L6,-6" style="stroke: var(--oil-highlight); stroke-width: 2.2; stroke-linecap: round; opacity: 0.65;" />`;
+          break;
+
+        case `wakame`:
+          shape = `<path d="M-18,4 C-12,-8 -4,8 2,-6 C8,8 14,-6 18,4" style="stroke: var(--food-wakame); stroke-width: 6.5; fill: none; stroke-linecap: round;" />`;
+          break;
+
+        case `rice`:
+          shape = `<path d="M-56,12 C-52,-34 52,-34 56,12 Z" style="fill: var(--food-rice);" />
+                   <circle cx="-18" cy="-10" r="3" style="fill: var(--food-rice-shadow);" />
+                   <circle cx="8" cy="-16" r="3" style="fill: var(--food-rice-shadow);" />
+                   <circle cx="24" cy="-4" r="3" style="fill: var(--food-rice-shadow);" />`;
+          if (isStirfry) {
+            searOverlay = `<path d="M-40,2 C-30,-20 30,-20 40,2" style="fill: var(--oil-glaze); opacity: 0.28;" />`;
+            glossOverlay = `<circle cx="-8" cy="-18" r="3.5" style="fill: var(--oil-highlight); opacity: 0.7;" />`;
+          }
+          break;
+
+        case `miso`:
+          shape = `<circle cx="0" cy="0" r="10" style="fill: var(--food-miso); opacity: 0.45;" />`;
+          break;
+      }
+
+      const dewDots = isRaw ? `<circle cx="-6" cy="-5" r="1.8" style="fill: var(--dew-tint);" /><circle cx="7" cy="2" r="1.4" style="fill: var(--dew-tint);" />` : ``;
+
+      return `<g transform="translate(${x}, ${y}) rotate(${ingId === 'rice' ? 0 : rot})">
+        ${shape}
+        ${searOverlay}
+        ${glossOverlay}
+        ${dewDots}
+      </g>`;
+    }
+
+    function renderPlateVisualHTML(slotId) {
+      const slot = appState.plates[slotId];
+      if (!slot) return ``;
+      const methodId = slot.method || `raw`;
+      const isStirfry = methodId === `stirfry`;
+      const isSteam = methodId === `steam`;
+      const isBoil = methodId === `boil`;
+      const isSoup = methodId === `soup`;
+      const hasMiso = slot.items.some(function (i) { return i.id === `miso`; });
+
+      /* 皿のベースSVG */
+      let dishBase = ``;
+      if (slotId === `main`) {
+        dishBase = `
+          <ellipse cx="220" cy="148" rx="178" ry="104" style="fill: var(--plate-shadow);" />
+          <ellipse cx="220" cy="140" rx="176" ry="102" style="fill: var(--plate-ceramic); stroke: var(--plate-ceramic-rim); stroke-width: 3;" />
+          <ellipse cx="220" cy="140" rx="134" ry="74" style="fill: none; stroke: var(--plate-ceramic-rim); stroke-width: 1.5; opacity: 0.8;" />
+        `;
+      } else if (slotId === `side`) {
+        dishBase = `
+          <ellipse cx="220" cy="150" rx="132" ry="86" style="fill: var(--plate-shadow);" />
+          <ellipse cx="220" cy="140" rx="130" ry="84" style="fill: var(--plate-kobachi); stroke: var(--plate-kobachi-rim); stroke-width: 4;" />
+          <ellipse cx="220" cy="140" rx="106" ry="66" style="fill: var(--plate-ceramic); opacity: 0.72;" />
+        `;
+      } else if (slotId === `soup`) {
+        const brothToken = hasMiso ? `--broth-miso` : `--broth-dashi`;
+        dishBase = `
+          <ellipse cx="220" cy="152" rx="134" ry="86" style="fill: var(--plate-shadow);" />
+          <ellipse cx="220" cy="142" rx="132" ry="84" style="fill: var(--plate-lacquer);" />
+          <ellipse cx="220" cy="138" rx="116" ry="70" style="fill: var(--plate-lacquer-inner);" />
+          <ellipse cx="220" cy="142" rx="110" ry="64" style="fill: var(${brothToken}); opacity: 0.88;" />
+          <path d="M148,136 Q220,118 292,136" style="stroke: var(--oil-highlight); stroke-width: 2; fill: none; opacity: 0.38;" />
+        `;
+      } else if (slotId === `pickle`) {
+        dishBase = `
+          <rect x="74" y="68" width="292" height="156" rx="22" style="fill: var(--plate-shadow);" />
+          <rect x="74" y="60" width="292" height="154" rx="22" style="fill: var(--plate-pickle); stroke: var(--plate-pickle-rim); stroke-width: 3;" />
+          <rect x="92" y="76" width="256" height="122" rx="14" style="fill: var(--plate-ceramic); opacity: 0.65;" />
+        `;
+      } else {
+        /* staple / ごはん茶碗 */
+        dishBase = `
+          <ellipse cx="220" cy="164" rx="116" ry="68" style="fill: var(--plate-shadow);" />
+          <path d="M108,136 C112,212 328,212 332,136 Z" style="fill: var(--plate-kobachi-rim);" />
+          <ellipse cx="220" cy="136" rx="112" ry="52" style="fill: var(--plate-ceramic); stroke: var(--plate-kobachi-rim); stroke-width: 3;" />
+        `;
+      }
+
+      /* 盛り付け座標リストを動的生成 */
+      const piecesMarkup = [];
+      const allPieces = [];
+      slot.items.forEach(function (entry) {
+        const ing = getIngredientById(entry.id);
+        if (!ing) return;
+        const count = getVisualPieceCount(ing, entry.g);
+        for (let i = 0; i < count; i++) {
+          allPieces.push({ id: ing.id, idx: i });
+        }
+      });
+
+      const totalP = allPieces.length;
+      if (totalP === 0) {
+        piecesMarkup.push(`<text x="220" y="144" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 14px; font-weight: 600;">左の食材リストから材料を追加してください</text>`);
+      } else {
+        allPieces.forEach(function (p, i) {
+          if (p.id === `rice`) {
+            piecesMarkup.push(renderFoodPieceSVG(`rice`, methodId, 220, 128 - Math.min(10, p.idx * 5), p.idx));
+            return;
+          }
+          if (totalP === 1) {
+            piecesMarkup.push(renderFoodPieceSVG(p.id, methodId, 220, 138, i));
+          } else {
+            const angle = (i / totalP) * Math.PI * 2 - 0.5;
+            const ring = i % 2 === 0 ? 1 : 0.58;
+            const rx = (slotId === `main` ? 78 : 54) * ring;
+            const ry = (slotId === `main` ? 38 : 26) * ring;
+            const px = Math.round(220 + Math.cos(angle) * rx);
+            const py = Math.round(138 + Math.sin(angle) * ry);
+            piecesMarkup.push(renderFoodPieceSVG(p.id, methodId, px, py, i));
+          }
+        });
+      }
+
+      /* 油炒め時の光沢オイル滴と照りエフェクト */
+      let effectLayer = ``;
+      if (totalP > 0 && isStirfry) {
+        effectLayer = `
+          <ellipse cx="220" cy="138" rx="115" ry="52" style="fill: var(--oil-glaze); opacity: 0.14; pointer-events: none;" />
+          <circle cx="136" cy="166" r="4" style="fill: var(--oil-glaze); opacity: 0.72;" />
+          <circle cx="294" cy="116" r="3.2" style="fill: var(--oil-glaze); opacity: 0.75;" />
+          <circle cx="268" cy="176" r="2.8" style="fill: var(--oil-glaze); opacity: 0.68;" />
+          <circle cx="174" cy="108" r="2.5" style="fill: var(--oil-glaze); opacity: 0.65;" />
+        `;
+      } else if (totalP > 0 && (isSteam || isBoil || isSoup || methodId === `microwave`)) {
+        effectLayer = `
+          <path d="M168,78 Q160,58 172,42 M220,70 Q212,48 224,30 M272,78 Q264,58 276,42" style="stroke: var(--steam-tint); stroke-width: 3.5; fill: none; stroke-linecap: round; opacity: 0.58;" />
+        `;
+      }
+
+      return `<svg class="plate-svg" viewBox="0 0 440 270" role="img" aria-label="${getSlotMeta(slotId).dishTitle}の盛り付けイメージ">
+        ${dishBase}
+        ${piecesMarkup.join('')}
+        ${effectLayer}
+      </svg>`;
+    }
+
+    /* =====================================================================
+       7. UIレンダリング関数群
+       ===================================================================== */
+    function renderFrameTabs() {
+      const container = document.getElementById(`frame-tabs`);
+      if (!container) return;
+      container.innerHTML = SLOTS.map(function (slotMeta) {
+        const slot = appState.plates[slotMeta.id];
+        const count = slot ? slot.items.length : 0;
+        const totalG = slot ? slot.items.reduce(function (s, i) { return s + (Number(i.g) || 0); }, 0) : 0;
+        const m = METHODS[slot.method] || METHODS.raw;
+        const selectedClass = appState.activeSlot === slotMeta.id ? `is-selected` : ``;
+        return `<button type="button" class="frame-tab ${selectedClass}" role="tab" aria-selected="${appState.activeSlot === slotMeta.id}" onclick="selectSlot('${slotMeta.id}')">
+          <div class="frame-tab-top">
+            <span class="frame-tab-title">${slotMeta.label}</span>
+            <span class="frame-tab-count">${count}品</span>
+          </div>
+          <span class="frame-tab-meta">${totalG}g・${m.name}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderActivePlateItems() {
+      const container = document.getElementById(`active-plate-items`);
+      const targetLabel = document.getElementById(`target-frame-label`);
+      const slotMeta = getSlotMeta(appState.activeSlot);
+      if (targetLabel) targetLabel.textContent = slotMeta.label;
+      if (!container) return;
+
+      const slot = appState.plates[appState.activeSlot];
+      if (!slot || slot.items.length === 0) {
+        container.innerHTML = `<div class="empty-plate-box">
+          <span>「${slotMeta.label}」にはまだ食材が入っていません。下の食材アイコンリストから追加してください。</span>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = slot.items.map(function (entry, idx) {
+        const ing = getIngredientById(entry.id);
+        if (!ing) return ``;
+        const portionTag = getPortionDisplayLabel(ing, entry.g);
+        const detailSub = appState.detailMode
+          ? `（生: ${Math.round(ing.kcal * entry.g / 100)}kcal / 脂質 ${(ing.fat * entry.g / 100).toFixed(1)}g）`
+          : ``;
+        return `<div class="plate-item-row">
+          ${renderAvatarHTML(ing, true)}
+          <div class="plate-item-head">
+            <div class="plate-item-name">
+              <span>${ing.name}</span>
+              <span class="portion-visual-chip">${portionTag}</span>
+            </div>
+            <span class="msg-sub">${ing.tag} ${detailSub}</span>
+          </div>
+          <button type="button" class="remove-btn" aria-label="${ing.name}を削除" onclick="removeIngredientFromSlot(${idx})">
+            <i data-lucide="x" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+          </button>
+          <div class="plate-item-controls">
+            <span class="gram-label">分量 (g)</span>
+            <input type="range" class="gram-slider" id="slider-item-${idx}" min="10" max="300" step="5" value="${entry.g}" aria-label="${ing.name}の分量スライダー" oninput="syncGramFromSlider(${idx}, this.value)">
+            <div class="gram-stepper">
+              <button type="button" class="step-btn" aria-label="${ing.name}を10g減らす" onclick="nudgeGram(${idx}, -10)">−10</button>
+              <input type="number" class="gram-input" id="num-item-${idx}" min="5" max="500" step="5" value="${entry.g}" aria-label="${ing.name}の分量数値" oninput="syncGramFromNumber(${idx}, this.value)">
+              <button type="button" class="step-btn" aria-label="${ing.name}を10g増やす" onclick="nudgeGram(${idx}, 10)">＋10</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderIngredientPicker() {
+      const listEl = document.getElementById(`ingredient-picker-list`);
+      if (!listEl) return;
+
+      const slot = appState.plates[appState.activeSlot];
+      const existingIds = slot ? slot.items.map(function (i) { return i.id; }) : [];
+      const q = (appState.searchQuery || ``).trim().toLowerCase();
+
+      const filtered = INGREDIENTS.filter(function (ing) {
+        if (appState.catFilter !== `all` && ing.cat !== appState.catFilter) return false;
+        if (q) {
+          const hay = (ing.name + ` ` + ing.tag + ` ` + ing.sub).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-plate-box">
+          <span>条件に合う食材が見つかりませんでした。検索ワードを消すかカテゴリを「すべて」に戻してください。</span>
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function (ing) {
+        const inPlate = existingIds.indexOf(ing.id) !== -1;
+        const extraDetail = appState.detailMode
+          ? ` ・ 100g: ${ing.kcal}kcal / 脂質${ing.fat}g / 鉄${ing.iron}mg`
+          : ``;
+        return `<button type="button" class="messenger-row ${inPlate ? 'is-in-plate' : ''}" onclick="addIngredientToSlot('${ing.id}')">
+          ${renderAvatarHTML(ing, false)}
+          <div class="msg-info">
+            <div class="msg-title-line">
+              <span class="msg-name">${ing.name}</span>
+              <span class="msg-tag">${ing.tag}</span>
+            </div>
+            <span class="msg-sub">${ing.sub}${extraDetail}</span>
+          </div>
+          <span class="msg-action-badge">${inPlate ? '＋30g追加' : `＋${ing.defaultG}g追加`}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderRightVisualStudio() {
+      const trayEl = document.getElementById(`tray-overview`);
+      const methodBarLabel = document.getElementById(`method-bar-label`);
+      const methodBtnsEl = document.getElementById(`method-buttons`);
+      const stageTitleEl = document.getElementById(`plate-stage-title`);
+      const glossBadgeEl = document.getElementById(`cooking-gloss-badge`);
+      const plateSvgWrap = document.getElementById(`plate-svg-wrap`);
+      const textureCaptionEl = document.getElementById(`texture-caption`);
+
+      const slotMeta = getSlotMeta(appState.activeSlot);
+      const slot = appState.plates[appState.activeSlot];
+      const activeMethod = METHODS[slot.method] || METHODS.raw;
+
+      if (trayEl) {
+        trayEl.innerHTML = SLOTS.map(function (sm) {
+          const s = appState.plates[sm.id];
+          const sumG = s.items.reduce(function (a, b) { return a + (Number(b.g) || 0); }, 0);
+          const activeClass = sm.id === appState.activeSlot ? `is-active` : ``;
+          return `<button type="button" class="tray-slot-btn ${activeClass}" onclick="selectSlot('${sm.id}')">
+            <span class="tray-slot-name">${sm.label}</span>
+            <span class="tray-slot-grams">${s.items.length}品 / ${sumG}g</span>
+          </button>`;
+        }).join('');
+      }
+
+      if (methodBarLabel) {
+        methodBarLabel.textContent = `「${slotMeta.label}」の調理法を選ぶ`;
+      }
+
+      if (methodBtnsEl) {
+        methodBtnsEl.innerHTML = slotMeta.allowedMethods.map(function (mId) {
+          const m = METHODS[mId];
+          const activeClass = slot.method === mId ? `is-active` : ``;
+          return `<button type="button" class="method-btn ${activeClass}" data-method="${mId}" onclick="setSlotMethod('${mId}')">
+            <i data-lucide="${m.icon}" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+            <span>${m.name}</span>
+          </button>`;
+        }).join('');
+      }
+
+      if (stageTitleEl) stageTitleEl.textContent = `${slotMeta.dishTitle}（${activeMethod.name}）`;
+      if (glossBadgeEl) glossBadgeEl.textContent = activeMethod.badge;
+      if (plateSvgWrap) plateSvgWrap.innerHTML = renderPlateVisualHTML(appState.activeSlot);
+
+      if (textureCaptionEl) {
+        textureCaptionEl.innerHTML = `
+          <span class="texture-caption-pill ${activeMethod.pillClass}">${activeMethod.pillText}</span>
+          <span>${activeMethod.desc}</span>
+        `;
+      }
+    }
+
+    function renderBorderlineDashboard(totals) {
+      const wrap = document.getElementById(`five-bars-wrap`);
+      const kcalEl = document.getElementById(`total-kcal-display`);
+      const verdictEl = document.getElementById(`meal-verdict-pill`);
+      if (!wrap) return;
+
+      const items = [
+        { name: `炭水化物`, sub: `エネルギーのもと`, data: totals.five.carb, valText: `${totals.cooked.carb.toFixed(1)}g / ${TARGETS.carb}g` },
+        { name: `たんぱく質`, sub: `筋肉・骨・血液`, data: totals.five.protein, valText: `${totals.cooked.protein.toFixed(1)}g / ${TARGETS.protein}g` },
+        { name: `脂質`, sub: `細胞・ホルモン`, data: totals.five.fat, valText: `${totals.cooked.fat.toFixed(1)}g / ${TARGETS.fat}g` },
+        { name: `ビタミン`, sub: `体の調子を整える`, data: totals.five.vitamin, valText: `目標の ${Math.round(totals.five.vitamin.cookedPct)}%` },
+        { name: `ミネラル`, sub: `鉄・カルシウム等`, data: totals.five.mineral, valText: `目標の ${Math.round(totals.five.mineral.cookedPct)}%` }
+      ];
+
+      wrap.innerHTML = items.map(function (row) {
+        const rawW = Math.min(100, (row.data.rawPct / 150) * 100);
+        const cookedW = Math.min(100, (row.data.cookedPct / 150) * 100);
+        const level = row.data.cookedPct >= 85 ? `good` : (row.data.cookedPct >= 50 ? `mid` : `low`);
+        const delta = Math.round(row.data.cookedPct - row.data.rawPct);
+        const deltaStr = delta === 0 ? `±0%` : (delta > 0 ? `+${delta}%` : `${delta}%`);
+
+        return `<div class="nutrient-bar-row">
+          <div class="nb-label">
+            <span class="nb-name">${row.name}</span>
+            <span class="nb-sub">${row.sub}</span>
+          </div>
+          <div class="nb-track" role="img" aria-label="${row.name} 目標比 ${Math.round(row.data.cookedPct)}%">
+            <div class="nb-borderline" title="一食の目標ライン 100%"></div>
+            <div class="nb-ghost-bar" style="width: ${rawW.toFixed(1)}%;"></div>
+            <div class="nb-actual-bar" data-level="${level}" style="width: ${cookedW.toFixed(1)}%;"></div>
+          </div>
+          <div class="nb-values">
+            <span class="nb-pct">${Math.round(row.data.cookedPct)}%</span>
+            <span class="nb-raw-vs-cooked">${appState.detailMode ? row.valText : `調理差 ${deltaStr}`}</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      if (kcalEl) {
+        const oilNote = (appState.detailMode && totals.oilAddedFat > 0.1)
+          ? `（うち油炒め分 +${Math.round(totals.oilAddedFat * 9)}kcal）`
+          : ``;
+        kcalEl.textContent = `${Math.round(totals.cooked.kcal)} kcal${oilNote}`;
+      }
+
+      if (verdictEl) {
+        const scores = [
+          totals.five.carb.cookedPct,
+          totals.five.protein.cookedPct,
+          totals.five.fat.cookedPct,
+          totals.five.vitamin.cookedPct,
+          totals.five.mineral.cookedPct
+        ];
+        const metCount = scores.filter(function (s) { return s >= 80; }).length;
+        if (totals.cooked.kcal < 10) {
+          verdictEl.className = `texture-caption-pill pill-same`;
+          verdictEl.textContent = `材料を追加してください`;
+        } else if (metCount >= 4) {
+          verdictEl.className = `texture-caption-pill pill-up`;
+          verdictEl.textContent = `5大栄養素バランス良好（${metCount}/5 基準クリア）`;
+        } else if (metCount >= 2) {
+          verdictEl.className = `texture-caption-pill pill-same`;
+          verdictEl.textContent = `あと少し！（${metCount}/5 基準達成）`;
+        } else {
+          verdictEl.className = `texture-caption-pill pill-down`;
+          verdictEl.textContent = `不足している栄養素を追加しよう`;
+        }
+      }
+    }
+
+    function renderSynergyAndNutrients(totals) {
+      const synergyList = document.getElementById(`synergy-list`);
+      const allIds = [];
+      const activeMethods = [];
+      SLOTS.forEach(function (sm) {
+        const s = appState.plates[sm.id];
+        if (s && s.items.length > 0) {
+          activeMethods.push(s.method);
+          s.items.forEach(function (entry) { allIds.push(entry.id); });
+        }
+      });
+
+      const tips = [];
+      const hasPork = allIds.indexOf(`pork_loin`) !== -1 || allIds.indexOf(`pork_lean`) !== -1;
+      const hasOnion = allIds.indexOf(`onion`) !== -1;
+      const hasCarrot = allIds.indexOf(`carrot`) !== -1;
+      const hasIronRich = allIds.indexOf(`clams`) !== -1 || allIds.indexOf(`beef_chuck`) !== -1 || allIds.indexOf(`spinach`) !== -1;
+      const hasVitC = allIds.indexOf(`broccoli`) !== -1 || allIds.indexOf(`cabbage`) !== -1 || allIds.indexOf(`turnip`) !== -1 || allIds.indexOf(`spinach`) !== -1;
+
+      if (hasPork && hasOnion) {
+        tips.push(`<strong>豚肉 × 玉ねぎ：</strong>玉ねぎに含まれる「アリシン」が、豚肉の豊富なビタミンB1の吸収率をアップさせます。`);
+      }
+      if (hasPork && hasCarrot) {
+        tips.push(`<strong>豚肉 × にんじん：</strong>にんじんのβ-カロテンと豚肉のビタミンB6の相乗効果で、粘膜や免疫の働きをサポートします。`);
+      }
+      if (hasIronRich && hasVitC) {
+        tips.push(`<strong>鉄分 × ビタミンC：</strong>野菜のビタミンCが鉄分（特に非ヘム鉄）の吸収を助けてくれます。`);
+      }
+      if (activeMethods.indexOf(`stirfry`) !== -1 && (hasCarrot || allIds.indexOf(`spinach`) !== -1)) {
+        tips.push(`<strong>油炒め効果：</strong>油で炒めることで、β-カロテン（<ruby>脂溶性<rt>しようせい</rt></ruby>ビタミン）が体に吸収されやすくなります。`);
+      }
+      if (activeMethods.indexOf(`boil`) !== -1) {
+        tips.push(`<strong>ゆで調理のヒント：</strong>副菜を「ゆでる」から「電子レンジ」や「油炒め」に切り替えると、ビタミンCの流出を大幅に防げます。`);
+      }
+      if (tips.length === 0) {
+        tips.push(`主菜のお肉や魚に「玉ねぎ・にんじん・ブロッコリー」などを組み合わせると、栄養の吸収率がアップする食べ合わせが自動で表示されます。`);
+      }
+
+      if (synergyList) {
+        synergyList.innerHTML = tips.map(function (t) { return `<li>${t}</li>`; }).join('');
+      }
+
+      /* 注目栄養素ピックアップカード */
+      const gridEl = document.getElementById(`key-nutrients-grid`);
+      if (gridEl) {
+        const simplePickups = [
+          { key: `protein`, label: `たんぱく質`, unit: `g`, dec: 1 },
+          { key: `iron`,    label: `鉄`,         unit: `mg`, dec: 1 },
+          { key: `calcium`, label: `カルシウム`, unit: `mg`, dec: 0 },
+          { key: `vitB1`,   label: `ビタミンB1`, unit: `mg`, dec: 2 },
+          { key: `vitC`,    label: `ビタミンC`,  unit: `mg`, dec: 0 },
+          { key: `vitA`,    label: `ビタミンA`,  unit: `µg`, dec: 0 }
+        ];
+        if (appState.detailMode) {
+          simplePickups.unshift({ key: `fat`, label: `脂質（調理油含む）`, unit: `g`, dec: 1 });
+          simplePickups.push({ key: `salt`, label: `食塩相当量`, unit: `g`, dec: 1 });
+        }
+
+        gridEl.innerHTML = simplePickups.map(function (item) {
+          const rVal = totals.raw[item.key] || 0;
+          const cVal = totals.cooked[item.key] || 0;
+          let pillClass = `pill-same`;
+          let senseText = `ほぼ変わらない`;
+
+          if (rVal > 0.001) {
+            const ratio = cVal / rVal;
+            if (ratio >= 1.03) {
+              pillClass = `pill-up`;
+              const pctUp = Math.round((ratio - 1) * 100);
+              senseText = item.key === `fat` ? `調理油で +${(cVal - rVal).toFixed(1)}g` : `約${pctUp}%UP（抽出・吸収）`;
+            } else if (ratio <= 0.85) {
+              pillClass = `pill-down`;
+              const wari = Math.max(1, Math.round((1 - ratio) * 10));
+              senseText = `生より約${wari}割減`;
+            } else {
+              pillClass = `pill-same`;
+              senseText = `${Math.round(ratio * 100)}%保持`;
+            }
+          } else if (cVal > 0.05 && item.key === `fat`) {
+            pillClass = `pill-up`;
+            senseText = `調理油で +${cVal.toFixed(1)}g`;
+          }
+
+          return `<div class="nutrient-tile">
+            <div class="nt-top">
+              <span class="nt-name">${item.label}</span>
+              <span class="texture-caption-pill ${pillClass}">${senseText}</span>
+            </div>
+            <div class="nt-val">${cVal.toFixed(item.dec)} ${item.unit}</div>
+            <div class="nt-diff">生の状態：${rVal.toFixed(item.dec)} ${item.unit}</div>
+          </div>`;
+        }).join('');
+      }
+
+      /* 詳細モードテーブル */
+      const detailBody = document.getElementById(`detail-table-body`);
+      if (detailBody && appState.detailMode) {
+        const rows = [
+          { key: `kcal`,      name: `エネルギー`,       unit: `kcal`, dec: 0 },
+          { key: `protein`,   name: `たんぱく質`,       unit: `g`,    dec: 1 },
+          { key: `fat`,       name: `脂質`,             unit: `g`,    dec: 1 },
+          { key: `carb`,      name: `炭水化物`,         unit: `g`,    dec: 1 },
+          { key: `vitB1`,     name: `ビタミンB1`,       unit: `mg`,   dec: 2 },
+          { key: `vitB2`,     name: `ビタミンB2`,       unit: `mg`,   dec: 2 },
+          { key: `vitB6`,     name: `ビタミンB6`,       unit: `mg`,   dec: 2 },
+          { key: `vitB12`,    name: `ビタミンB12`,      unit: `µg`,   dec: 1 },
+          { key: `niacin`,    name: `ナイアシン`,       unit: `mg`,   dec: 1 },
+          { key: `folate`,    name: `葉酸`,             unit: `µg`,   dec: 0 },
+          { key: `vitC`,      name: `ビタミンC`,        unit: `mg`,   dec: 0 },
+          { key: `vitA`,      name: `ビタミンA (RAE)`,  unit: `µg`,   dec: 0 },
+          { key: `iron`,      name: `鉄`,               unit: `mg`,   dec: 1 },
+          { key: `calcium`,   name: `カルシウム`,       unit: `mg`,   dec: 0 },
+          { key: `potassium`, name: `カリウム`,         unit: `mg`,   dec: 0 },
+          { key: `magnesium`, name: `マグネシウム`,     unit: `mg`,   dec: 0 },
+          { key: `zinc`,      name: `亜鉛`,             unit: `mg`,   dec: 1 },
+          { key: `salt`,      name: `食塩相当量`,       unit: `g`,    dec: 1 }
+        ];
+
+        detailBody.innerHTML = rows.map(function (r) {
+          const rawV = totals.raw[r.key] || 0;
+          const cookedV = totals.cooked[r.key] || 0;
+          const retPct = rawV > 0.001 ? Math.round((cookedV / rawV) * 100) + `%` : `—`;
+          const targetV = TARGETS[r.key] || 1;
+          const targetPct = Math.round((cookedV / targetV) * 100) + `%`;
+          return `<tr>
+            <td><strong>${r.name}</strong></td>
+            <td class="num">${rawV.toFixed(r.dec)} ${r.unit}</td>
+            <td class="num"><strong>${cookedV.toFixed(r.dec)} ${r.unit}</strong></td>
+            <td class="num">${retPct}</td>
+            <td class="num">${targetPct}</td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    function renderAll() {
+      document.body.classList.toggle(`is-detail-mode`, Boolean(appState.detailMode));
+      const detailBtn = document.getElementById(`detail-mode-btn`);
+      const detailLbl = document.getElementById(`detail-mode-label`);
+      if (detailBtn) detailBtn.setAttribute(`aria-pressed`, appState.detailMode ? `true` : `false`);
+      if (detailLbl) detailLbl.textContent = appState.detailMode ? `詳細モード：ON` : `詳細モード：OFF`;
+
+      const presetButtons = document.querySelectorAll(`#preset-buttons .preset-btn`);
+      presetButtons.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.preset === appState.presetId);
+      });
+
+      const catButtons = document.querySelectorAll(`#category-pills .cat-pill`);
+      catButtons.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.cat === appState.catFilter);
+      });
+
+      renderFrameTabs();
+      renderActivePlateItems();
+      renderIngredientPicker();
+      renderRightVisualStudio();
+
+      const totals = computeMealTotals();
+      renderBorderlineDashboard(totals);
+      renderSynergyAndNutrients(totals);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =====================================================================
+       8. イベントハンドラー（すべて hoisted function 宣言）
+       ===================================================================== */
+    function selectSlot(slotId) {
+      appState.activeSlot = slotId;
+      renderAll();
+      saveState();
+    }
+
+    function setSlotMethod(methodId) {
+      const slot = appState.plates[appState.activeSlot];
+      if (!slot) return;
+      slot.method = methodId;
+      appState.presetId = ``;
+      renderAll();
+      saveState();
+    }
+
+    function addIngredientToSlot(ingId) {
+      const slot = appState.plates[appState.activeSlot];
+      const ing = getIngredientById(ingId);
+      if (!slot || !ing) return;
+
+      const existing = slot.items.find(function (i) { return i.id === ingId; });
+      if (existing) {
+        existing.g = Math.min(500, Number(existing.g) + 30);
+      } else {
+        slot.items.push({ id: ingId, g: ing.defaultG });
+      }
+      appState.presetId = ``;
+      renderAll();
+      saveState();
+    }
+
+    function removeIngredientFromSlot(idx) {
+      const slot = appState.plates[appState.activeSlot];
+      if (!slot || idx < 0 || idx >= slot.items.length) return;
+      slot.items.splice(idx, 1);
+      appState.presetId = ``;
+      renderAll();
+      saveState();
+    }
+
+    function updateSlotItemVisualAndDashboardOnly() {
+      renderFrameTabs();
+      renderRightVisualStudio();
+      const totals = computeMealTotals();
+      renderBorderlineDashboard(totals);
+      renderSynergyAndNutrients(totals);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function syncGramFromSlider(idx, val) {
+      const slot = appState.plates[appState.activeSlot];
+      if (!slot || !slot.items[idx]) return;
+      const g = Math.max(5, Math.min(500, Number(val) || 50));
+      slot.items[idx].g = g;
+      const numEl = document.getElementById(`num-item-${idx}`);
+      if (numEl) numEl.value = g;
+      const row = numEl ? numEl.closest(`.plate-item-row`) : null;
+      const ing = getIngredientById(slot.items[idx].id);
+      if (row && ing) {
+        const chip = row.querySelector(`.portion-visual-chip`);
+        if (chip) chip.textContent = getPortionDisplayLabel(ing, g);
+      }
+      appState.presetId = ``;
+      updateSlotItemVisualAndDashboardOnly();
+      saveState();
+    }
+
+    function syncGramFromNumber(idx, val) {
+      const slot = appState.plates[appState.activeSlot];
+      if (!slot || !slot.items[idx]) return;
+      const g = Math.max(5, Math.min(500, Number(val) || 5));
+      slot.items[idx].g = g;
+      const sliderEl = document.getElementById(`slider-item-${idx}`);
+      if (sliderEl) sliderEl.value = Math.min(300, Math.max(10, g));
+      const row = sliderEl ? sliderEl.closest(`.plate-item-row`) : null;
+      const ing = getIngredientById(slot.items[idx].id);
+      if (row && ing) {
+        const chip = row.querySelector(`.portion-visual-chip`);
+        if (chip) chip.textContent = getPortionDisplayLabel(ing, g);
+      }
+      appState.presetId = ``;
+      updateSlotItemVisualAndDashboardOnly();
+      saveState();
+    }
+
+    function nudgeGram(idx, delta) {
+      const slot = appState.plates[appState.activeSlot];
+      if (!slot || !slot.items[idx]) return;
+      const next = Math.max(5, Math.min(500, Number(slot.items[idx].g) + delta));
+      slot.items[idx].g = next;
+      appState.presetId = ``;
+      renderAll();
+      saveState();
+    }
+
+    function setCategoryFilter(cat) {
+      appState.catFilter = cat;
+      renderAll();
+    }
+
+    function onSearchInput(val) {
+      appState.searchQuery = val;
+      renderIngredientPicker();
+    }
+
+    function toggleDetailMode() {
+      appState.detailMode = !appState.detailMode;
+      renderAll();
+      saveState();
+    }
+
+    function applyPreset(presetKey) {
+      const preset = PRESETS[presetKey];
+      if (!preset) return;
+      appState.presetId = presetKey;
+      appState.plates = JSON.parse(JSON.stringify(preset));
+      renderAll();
+      saveState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `もう一度押して初期化`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `リセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `リセット`;
+      applyPreset(`yakimushi`);
+    }
+
+    /* =====================================================================
+       9. 初期化 & Gemini Notebook Shim API 状態復元
+       ===================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.plates && saved.plates.main) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        /* 初回起動時はデフォルトプリセットを使用 */
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
